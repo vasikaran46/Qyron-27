@@ -4,7 +4,7 @@
 
 /* GLOBAL OVERFLOW & BOX SIZING RESETS FOR REGISTRATION FLOW */
 html, body {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   max-width: 100vw !important;
   width: 100% !important;
 }

@@ -97,12 +97,10 @@ a, button, input, select, textarea, label, summary, [data-egg], [data-open], .po
 }
 
 .inst-logo-patrician {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid var(--doom-green);
-  box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
   flex-shrink: 0;
 }
 
@@ -141,6 +139,45 @@ a, button, input, select, textarea, label, summary, [data-egg], [data-open], .po
   object-fit: contain;
   filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.5));
   flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .inst-partner-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .inst-logo-patrician {
+    width: 34px;
+    height: 34px;
+  }
+
+  .inst-logo-dept {
+    width: 26px;
+    height: 26px;
+  }
+
+  .inst-divider {
+    height: 22px;
+    margin: 0 2px;
+  }
+
+  .inst-details {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .inst-details strong {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+
+  .inst-details span {
+    font-size: 7.5px;
+  }
 }
 
 /* ============================================================

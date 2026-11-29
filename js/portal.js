@@ -437,7 +437,7 @@
               <p class="receipt-file" style="margin-bottom:4px;">▤ ${escapeHTML(data.submission.original_filename)}</p>
               <p class="receipt-detail" style="margin:0;">${(data.submission.size_bytes / 1048576).toFixed(2)} MB · Uploaded on ${new Date(data.submission.submitted_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST · Stored in Google Drive</p>
             </div>
-          ` : '<p class="receipt-detail" style="margin-bottom:14px;">Fill in your proposal title, executive abstract, technical architecture description, and upload your official 7-section PPT/PDF (10 MB maximum). The presentation will be stored directly to the official Google Drive archive.</p>'}
+          ` : '<p class="receipt-detail" style="margin-bottom:14px;">Fill in your proposal title, executive abstract, technical architecture description, and upload your official 6-section PPT/PDF (10 MB maximum). The presentation will be stored directly to the official Google Drive archive.</p>'}
 
           <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
             <a href="/download/idea-template" class="button button-outline" download style="font-size:11px; padding:6px 14px; text-decoration:none;">

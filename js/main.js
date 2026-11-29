@@ -48,7 +48,7 @@ function renderRegistration() {
   const rows = $('#memberRows');
   let count = 2;
   function drawRows() {
-    rows.innerHTML = Array.from({length: count}, (_, index) => `<div class="member-row"><input aria-label="Member ${index + 1} full name" required maxlength="100" placeholder="${index === 0 ? 'Team lead name' : `Member ${index + 1} name`}" /><input aria-label="Member ${index + 1} email" required type="email" maxlength="254" placeholder="Email address" /><input aria-label="Member ${index + 1} student ID" required maxlength="80" placeholder="Student ID / roll no." /></div>`).join('');
+    rows.innerHTML = Array.from({ length: count }, (_, index) => `<div class="member-row"><input aria-label="Member ${index + 1} full name" required maxlength="100" placeholder="${index === 0 ? 'Team lead name' : `Member ${index + 1} name`}" /><input aria-label="Member ${index + 1} email" required type="email" maxlength="254" placeholder="Email address" /><input aria-label="Member ${index + 1} student ID" required maxlength="80" placeholder="Student ID / roll no." /></div>`).join('');
     $('#memberCount').textContent = `${count} MEMBER${count === 1 ? '' : 'S'}`;
     $('#addMember').disabled = count >= 4;
     $('#addMember').textContent = count >= 4 ? 'MAXIMUM TEAM SIZE REACHED (4)' : '＋ ADD MEMBER';
@@ -158,7 +158,7 @@ function renderParticipantDashboard(data, preview = false) {
   const regPayment = (data.payments || []).find(item => item.stage === 'registration');
   const memberPayments = (data.payments || []).filter(item => item.stage === 'shortlisted');
   const status = data.shortlist?.selected === true ? 'SHORTLISTED' : data.shortlist?.selected === false ? 'NOT SHORTLISTED' : 'UNDER REVIEW';
-  modalContent.innerHTML = `<div class="portal-topline"><span>${preview ? 'SAMPLE PREVIEW · ACTIONS NOT SAVED' : 'PARTICIPANT DASHBOARD'}</span><button data-signout>${preview ? 'Close preview' : 'Sign out'}</button></div><h2 id="modalTitle">${escapeHTML(team.name)} <span>// TEAM DASHBOARD</span></h2><p class="modal-subtitle">${escapeHTML(team.college)} · ${data.members?.length || 0} registered members</p><div class="dashboard-summary"><div><small>REGISTRATION FEE</small><b>${escapeHTML(regPayment?.status || 'pending').toUpperCase()}</b></div><div><small>PROPOSAL</small><b>${data.submission ? 'RECEIVED' : 'NOT UPLOADED'}</b></div><div><small>SHORTLIST</small><b>${status}</b></div><div><small>FINAL ROUND FEES</small><b>${memberPayments.length ? memberPayments.filter(item => item.status === 'verified').length + '/' + memberPayments.length + ' PAID' : 'IF SHORTLISTED'}</b></div></div><div class="dashboard-columns"><section class="dashboard-card"><div class="dashboard-card-title"><span>TEAM ROSTER</span><b>${data.members?.length || 0} / 6</b></div><ul class="roster-list">${(data.members || []).map(member => `<li><span class="roster-avatar">${escapeHTML(member.full_name?.slice(0,1)?.toUpperCase())}</span><span><strong>${escapeHTML(member.full_name)} ${member.is_team_lead ? '<i>LEAD</i>' : ''}</strong><small>${escapeHTML(member.email)} · ${escapeHTML(member.student_id)}</small></span></li>`).join('')}</ul></section><section class="dashboard-card"><div class="dashboard-card-title"><span>SUBMISSION RECEIPT</span><b>${data.submission ? 'RECEIVED' : 'PENDING'}</b></div>${data.submission ? `<p class="receipt-file">▤ ${escapeHTML(data.submission.original_filename)}</p><p class="receipt-detail">${(data.submission.size_bytes / 1048576).toFixed(2)} MB · ${new Date(data.submission.submitted_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</p>` : '<p class="receipt-detail">PPT, PPTX, or PDF · 10 MB maximum</p>'}<form id="submissionUpload" class="upload-form"><label for="proposalFile">${data.submission ? 'REPLACE PROPOSAL' : 'UPLOAD PROPOSAL'}</label><input id="proposalFile" type="file" accept=".ppt,.pptx,.pdf,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" required ${preview ? 'disabled' : ''}/><button class="button button-outline" type="submit" ${preview ? 'disabled' : ''}>${data.submission ? 'REPLACE FILE' : 'UPLOAD FILE'} ↗</button><p id="uploadNotice" class="form-notice" aria-live="polite">Deadline: Jan 25, 2027 · 11:59 PM IST · max 10 MB</p></form></section></div><section class="dashboard-card payment-ledger"><div class="dashboard-card-title"><span>PAYMENT TRACKER</span><b>₹150 / TEAM · ₹350 / MEMBER IF SHORTLISTED</b></div>${renderPaymentRows(data.payments || [], data, preview) || '<p class="receipt-detail">Payment status will appear here after registration.</p>'}</section>`;
+  modalContent.innerHTML = `<div class="portal-topline"><span>${preview ? 'SAMPLE PREVIEW · ACTIONS NOT SAVED' : 'PARTICIPANT DASHBOARD'}</span><button data-signout>${preview ? 'Close preview' : 'Sign out'}</button></div><h2 id="modalTitle">${escapeHTML(team.name)} <span>// TEAM DASHBOARD</span></h2><p class="modal-subtitle">${escapeHTML(team.college)} · ${data.members?.length || 0} registered members</p><div class="dashboard-summary"><div><small>REGISTRATION FEE</small><b>${escapeHTML(regPayment?.status || 'pending').toUpperCase()}</b></div><div><small>PROPOSAL</small><b>${data.submission ? 'RECEIVED' : 'NOT UPLOADED'}</b></div><div><small>SHORTLIST</small><b>${status}</b></div><div><small>FINAL ROUND FEES</small><b>${memberPayments.length ? memberPayments.filter(item => item.status === 'verified').length + '/' + memberPayments.length + ' PAID' : 'IF SHORTLISTED'}</b></div></div><div class="dashboard-columns"><section class="dashboard-card"><div class="dashboard-card-title"><span>TEAM ROSTER</span><b>${data.members?.length || 0} / 6</b></div><ul class="roster-list">${(data.members || []).map(member => `<li><span class="roster-avatar">${escapeHTML(member.full_name?.slice(0, 1)?.toUpperCase())}</span><span><strong>${escapeHTML(member.full_name)} ${member.is_team_lead ? '<i>LEAD</i>' : ''}</strong><small>${escapeHTML(member.email)} · ${escapeHTML(member.student_id)}</small></span></li>`).join('')}</ul></section><section class="dashboard-card"><div class="dashboard-card-title"><span>SUBMISSION RECEIPT</span><b>${data.submission ? 'RECEIVED' : 'PENDING'}</b></div>${data.submission ? `<p class="receipt-file">▤ ${escapeHTML(data.submission.original_filename)}</p><p class="receipt-detail">${(data.submission.size_bytes / 1048576).toFixed(2)} MB · ${new Date(data.submission.submitted_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</p>` : '<p class="receipt-detail">PPT, PPTX, or PDF · 10 MB maximum</p>'}<form id="submissionUpload" class="upload-form"><label for="proposalFile">${data.submission ? 'REPLACE PROPOSAL' : 'UPLOAD PROPOSAL'}</label><input id="proposalFile" type="file" accept=".ppt,.pptx,.pdf,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" required ${preview ? 'disabled' : ''}/><button class="button button-outline" type="submit" ${preview ? 'disabled' : ''}>${data.submission ? 'REPLACE FILE' : 'UPLOAD FILE'} ↗</button><p id="uploadNotice" class="form-notice" aria-live="polite">Deadline: Jan 25, 2027 · 11:59 PM IST · max 10 MB</p></form></section></div><section class="dashboard-card payment-ledger"><div class="dashboard-card-title"><span>PAYMENT TRACKER</span><b>₹150 / TEAM · ₹350 / MEMBER IF SHORTLISTED</b></div>${renderPaymentRows(data.payments || [], data, preview) || '<p class="receipt-detail">Payment status will appear here after registration.</p>'}</section>`;
   bindSignOut(preview);
   $('#submissionUpload')?.addEventListener('submit', async event => {
     event.preventDefault();
@@ -187,16 +187,18 @@ function renderPaymentRows(payments, data, preview) {
     const canSubmit = !preview && (payment.stage === 'registration' ? data.is_team_lead : payment.member_email?.toLowerCase() === data.viewer_email?.toLowerCase());
     const needsReference = canSubmit && ['pending', 'rejected'].includes(payment.status);
     const owner = payment.stage === 'registration' ? 'FIRST ROUND · TEAM' : `FINAL ROUND · ${escapeHTML(payment.member_name || 'MEMBER')}`;
-    return `<div class="payment-entry"><div class="payment-row"><span>${owner}</span><b>₹${payment.amount_inr}</b><em class="status-chip status-${escapeHTML(payment.status)}">${escapeHTML(payment.status).toUpperCase()}</em></div>${needsReference ? `<form class="payment-reference-form" data-payment="${escapeHTML(payment.id)}"><label>PAYMENT REFERENCE<input name="payment_reference" minlength="3" maxlength="200" required value="${escapeHTML(payment.payment_reference||'')}" placeholder="Transaction / UTR reference"></label><button class="payment-submit" type="submit">SEND FOR VERIFICATION</button><small class="payment-reference-notice">The organizer will verify this payment.</small></form>` : ''}</div>`;
+    return `<div class="payment-entry"><div class="payment-row"><span>${owner}</span><b>₹${payment.amount_inr}</b><em class="status-chip status-${escapeHTML(payment.status)}">${escapeHTML(payment.status).toUpperCase()}</em></div>${needsReference ? `<form class="payment-reference-form" data-payment="${escapeHTML(payment.id)}"><label>PAYMENT REFERENCE<input name="payment_reference" minlength="3" maxlength="200" required value="${escapeHTML(payment.payment_reference || '')}" placeholder="Transaction / UTR reference"></label><button class="payment-submit" type="submit">SEND FOR VERIFICATION</button><small class="payment-reference-notice">The organizer will verify this payment.</small></form>` : ''}</div>`;
   }).join('');
 }
 
 function sampleAdminData() {
-  return { shortlist_limit: 20, shortlisted_count: 19, teams: [
-    { id: 'demo-a', name: 'Theorem Keepers', college: 'QYRON Demo College', registration_status: 'under_review', members: [{ full_name: 'A. Example', email: 'lead@example.edu', is_team_lead: true }, { full_name: 'B. Example', email: 'member@example.edu' }], submission: { original_filename: 'proposal-a.pdf', size_bytes: 1834000 }, shortlist: null, payments: [{ id: 'pay-a', stage: 'registration', amount_inr: 150, status: 'submitted', payment_reference: 'DEMO-150-A' }], reviews: [] },
-    { id: 'demo-b', name: 'Vector Vanguard', college: 'North Demo Institute', registration_status: 'shortlisted', members: [{ full_name: 'C. Example', email: 'lead2@example.edu', is_team_lead: true }, { full_name: 'D. Example', email: 'member2@example.edu' }, { full_name: 'E. Example', email: 'member3@example.edu' }, { full_name: 'F. Example', email: 'member4@example.edu' }], submission: { original_filename: 'vector-vanguard.pptx', size_bytes: 2534000 }, shortlist: { selected: true, score: 82 }, payments: [{ id: 'pay-b', stage: 'registration', amount_inr: 150, status: 'verified' }, { id: 'pay-b2', stage: 'shortlisted', amount_inr: 350, status: 'pending' }], reviews: [{ reviewer_id: 'demo', total_score: 82, notes: 'Clear mathematical model; strong feasibility.' }] },
-    { id: 'demo-c', name: 'Golden Ratio', college: 'West Demo University', registration_status: 'submitted', members: [{ full_name: 'G. Example', email: 'lead3@example.edu', is_team_lead: true }, { full_name: 'H. Example', email: 'member4@example.edu' }, { full_name: 'I. Example', email: 'member5@example.edu' }, { full_name: 'J. Example', email: 'member6@example.edu' }], submission: null, shortlist: null, payments: [{ id: 'pay-c', stage: 'registration', amount_inr: 150, status: 'pending' }], reviews: [] },
-  ] };
+  return {
+    shortlist_limit: 20, shortlisted_count: 19, teams: [
+      { id: 'demo-a', name: 'Theorem Keepers', college: 'QYRON Demo College', registration_status: 'under_review', members: [{ full_name: 'A. Example', email: 'lead@example.edu', is_team_lead: true }, { full_name: 'B. Example', email: 'member@example.edu' }], submission: { original_filename: 'proposal-a.pdf', size_bytes: 1834000 }, shortlist: null, payments: [{ id: 'pay-a', stage: 'registration', amount_inr: 150, status: 'submitted', payment_reference: 'DEMO-150-A' }], reviews: [] },
+      { id: 'demo-b', name: 'Vector Vanguard', college: 'North Demo Institute', registration_status: 'shortlisted', members: [{ full_name: 'C. Example', email: 'lead2@example.edu', is_team_lead: true }, { full_name: 'D. Example', email: 'member2@example.edu' }, { full_name: 'E. Example', email: 'member3@example.edu' }, { full_name: 'F. Example', email: 'member4@example.edu' }], submission: { original_filename: 'vector-vanguard.pptx', size_bytes: 2534000 }, shortlist: { selected: true, score: 82 }, payments: [{ id: 'pay-b', stage: 'registration', amount_inr: 150, status: 'verified' }, { id: 'pay-b2', stage: 'shortlisted', amount_inr: 350, status: 'pending' }], reviews: [{ reviewer_id: 'demo', total_score: 82, notes: 'Clear mathematical model; strong feasibility.' }] },
+      { id: 'demo-c', name: 'Golden Ratio', college: 'West Demo University', registration_status: 'submitted', members: [{ full_name: 'G. Example', email: 'lead3@example.edu', is_team_lead: true }, { full_name: 'H. Example', email: 'member4@example.edu' }, { full_name: 'I. Example', email: 'member5@example.edu' }, { full_name: 'J. Example', email: 'member6@example.edu' }], submission: null, shortlist: null, payments: [{ id: 'pay-c', stage: 'registration', amount_inr: 150, status: 'pending' }], reviews: [] },
+    ]
+  };
 }
 
 async function loadAdminDashboard() {
@@ -214,8 +216,8 @@ function renderAdminDashboard(data, preview = false) {
   $('#teamFilter').addEventListener('change', event => $$('.admin-team-card').forEach(card => card.hidden = !matchesFilter(card, event.target.value)));
   $$('.team-review-form').forEach(form => form.addEventListener('submit', async event => {
     event.preventDefault(); const tid = form.dataset.team; const payload = Object.fromEntries(new FormData(form).entries());
-    for (const key of ['problem_understanding','quantum_implementation','originality','technical_execution','impact_scalability','presentation']) payload[key] = Number(payload[key] || 0);
-    if (preview) { const team = state.teams.find(item => item.id === tid); team.reviews = [{ reviewer_id: 'preview', total_score: Object.values(payload).filter(value => typeof value === 'number').reduce((a,b)=>a+b,0), notes: payload.notes }]; showToast('Sample review updated in preview only'); renderAdminDashboard(state, true); return; }
+    for (const key of ['problem_understanding', 'quantum_implementation', 'originality', 'technical_execution', 'impact_scalability', 'presentation']) payload[key] = Number(payload[key] || 0);
+    if (preview) { const team = state.teams.find(item => item.id === tid); team.reviews = [{ reviewer_id: 'preview', total_score: Object.values(payload).filter(value => typeof value === 'number').reduce((a, b) => a + b, 0), notes: payload.notes }]; showToast('Sample review updated in preview only'); renderAdminDashboard(state, true); return; }
     try { await apiRequest(`/api/admin/teams/${encodeURIComponent(tid)}/review`, { method: 'PUT', body: JSON.stringify(payload) }); showToast('Review saved'); await loadAdminDashboard(); } catch (error) { showToast(error.message); }
   }));
   $$('[data-shortlist]').forEach(button => button.addEventListener('click', async () => {
@@ -246,7 +248,7 @@ function renderAdminTeam(team, state, preview) {
   const limitHit = (state.shortlisted_count ?? state.teams.filter(item => item.shortlist?.selected).length) >= 20;
   const review = team.reviews?.[0] || {};
   const submitted = Boolean(team.submission);
-  return `<article class="admin-team-card" data-review-state="${team.reviews?.length ? 'reviewed' : 'unreviewed'}" data-has-submission="${submitted}" data-shortlisted="${selected}"><div class="admin-team-head"><div><span class="team-id">${escapeHTML(team.id.slice(0,8))} // ${escapeHTML(team.college)}</span><h3>${escapeHTML(team.name)}</h3><small>${team.members.length} members · ${submitted ? escapeHTML(team.submission.original_filename) : 'No proposal uploaded'}</small>${submitted&&!preview?`<button class="file-review-link" type="button" data-submission-team="${escapeHTML(team.id)}">OPEN PRIVATE PROPOSAL ↗</button>`:''}</div><span class="status-chip ${selected ? 'status-verified' : ''}">${selected ? 'SHORTLISTED' : escapeHTML(team.registration_status).replace('_',' ').toUpperCase()}</span></div><details class="admin-roster"><summary>VIEW ROSTER + REVIEW HISTORY <span>${team.reviews?.length || 0} REVIEWS</span></summary><ul>${team.members.map(member=>`<li>${escapeHTML(member.full_name)}${member.is_team_lead?' · LEAD':''} <small>${escapeHTML(member.email)}</small></li>`).join('')}</ul>${(team.reviews||[]).map(item=>`<p class="review-history"><b>${item.total_score ?? '—'} / 100</b> · ${escapeHTML(item.notes||'No notes')}</p>`).join('')}</details><form class="team-review-form" data-team="${escapeHTML(team.id)}"><div class="score-grid">${[['problem_understanding','PROBLEM (15%)',15],['quantum_implementation','QUANTUM (25%)',25],['originality','INNOVATION (20%)',20],['technical_execution','PROTOTYPE (20%)',20],['impact_scalability','IMPACT (10%)',10],['presentation','DEMO (10%)',10]].map(([key,label,max])=>`<label>${label}<input name="${key}" type="number" min="0" max="${max}" value="${Number(review[key]||0)}" required></label>`).join('')}</div><label class="review-notes-label">REVIEWER NOTES<textarea name="notes" rows="2" maxlength="5000" placeholder="Strengths, concerns, and feedback…">${escapeHTML(review.notes||'')}</textarea></label><div class="admin-actions"><button class="button button-outline" type="submit">SAVE REVIEW</button>${userCanShortlist ? `<button class="shortlist-toggle ${selected?'is-selected':''}" type="button" data-shortlist="${escapeHTML(team.id)}" ${!selected&&limitHit?'disabled':''}>${selected?'REMOVE FROM SHORTLIST':'SHORTLIST TEAM'} ${selected?'✓':'+'}</button>`:''}</div></form><div class="admin-payments">${team.payments.map(payment=>`<div><span>${payment.stage==='registration'?'TEAM FEE':'SHORTLISTED MEMBER FEE'} · ₹${payment.amount_inr} · ${escapeHTML(payment.status).toUpperCase()}${payment.payment_reference?` · REF ${escapeHTML(payment.payment_reference)}`:''}</span>${['pending','submitted'].includes(payment.status)&&userCanShortlist?`<button data-payment="${escapeHTML(payment.id)}" data-status="verified">VERIFY</button><button data-payment="${escapeHTML(payment.id)}" data-status="rejected">REJECT</button>`:''}</div>`).join('')}</div></article>`;
+  return `<article class="admin-team-card" data-review-state="${team.reviews?.length ? 'reviewed' : 'unreviewed'}" data-has-submission="${submitted}" data-shortlisted="${selected}"><div class="admin-team-head"><div><span class="team-id">${escapeHTML(team.id.slice(0, 8))} // ${escapeHTML(team.college)}</span><h3>${escapeHTML(team.name)}</h3><small>${team.members.length} members · ${submitted ? escapeHTML(team.submission.original_filename) : 'No proposal uploaded'}</small>${submitted && !preview ? `<button class="file-review-link" type="button" data-submission-team="${escapeHTML(team.id)}">OPEN PRIVATE PROPOSAL ↗</button>` : ''}</div><span class="status-chip ${selected ? 'status-verified' : ''}">${selected ? 'SHORTLISTED' : escapeHTML(team.registration_status).replace('_', ' ').toUpperCase()}</span></div><details class="admin-roster"><summary>VIEW ROSTER + REVIEW HISTORY <span>${team.reviews?.length || 0} REVIEWS</span></summary><ul>${team.members.map(member => `<li>${escapeHTML(member.full_name)}${member.is_team_lead ? ' · LEAD' : ''} <small>${escapeHTML(member.email)}</small></li>`).join('')}</ul>${(team.reviews || []).map(item => `<p class="review-history"><b>${item.total_score ?? '—'} / 100</b> · ${escapeHTML(item.notes || 'No notes')}</p>`).join('')}</details><form class="team-review-form" data-team="${escapeHTML(team.id)}"><div class="score-grid">${[['problem_understanding', 'PROBLEM (15%)', 15], ['quantum_implementation', 'QUANTUM (25%)', 25], ['originality', 'INNOVATION (20%)', 20], ['technical_execution', 'PROTOTYPE (20%)', 20], ['impact_scalability', 'IMPACT (10%)', 10], ['presentation', 'DEMO (10%)', 10]].map(([key, label, max]) => `<label>${label}<input name="${key}" type="number" min="0" max="${max}" value="${Number(review[key] || 0)}" required></label>`).join('')}</div><label class="review-notes-label">REVIEWER NOTES<textarea name="notes" rows="2" maxlength="5000" placeholder="Strengths, concerns, and feedback…">${escapeHTML(review.notes || '')}</textarea></label><div class="admin-actions"><button class="button button-outline" type="submit">SAVE REVIEW</button>${userCanShortlist ? `<button class="shortlist-toggle ${selected ? 'is-selected' : ''}" type="button" data-shortlist="${escapeHTML(team.id)}" ${!selected && limitHit ? 'disabled' : ''}>${selected ? 'REMOVE FROM SHORTLIST' : 'SHORTLIST TEAM'} ${selected ? '✓' : '+'}</button>` : ''}</div></form><div class="admin-payments">${team.payments.map(payment => `<div><span>${payment.stage === 'registration' ? 'TEAM FEE' : 'SHORTLISTED MEMBER FEE'} · ₹${payment.amount_inr} · ${escapeHTML(payment.status).toUpperCase()}${payment.payment_reference ? ` · REF ${escapeHTML(payment.payment_reference)}` : ''}</span>${['pending', 'submitted'].includes(payment.status) && userCanShortlist ? `<button data-payment="${escapeHTML(payment.id)}" data-status="verified">VERIFY</button><button data-payment="${escapeHTML(payment.id)}" data-status="rejected">REJECT</button>` : ''}</div>`).join('')}</div></article>`;
 }
 
 function matchesFilter(card, filter) {
@@ -271,8 +273,131 @@ $('#modalClose').addEventListener('click', closeModal);
 backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && !backdrop.hidden) closeModal(); });
 
-$('#menuToggle').addEventListener('click', () => $('#mainNav').classList.toggle('open'));
-$$('#mainNav a').forEach(link => link.addEventListener('click', () => $('#mainNav').classList.remove('open')));
+// ── Antrothon HUD Height Synchronization (Zero Gap Architecture) ──
+function syncHudHeight() {
+  const hud = document.getElementById('hudTopBar') || document.querySelector('.hud-bar');
+  if (!hud) return;
+  const h = hud.getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--hud-height', Math.round(h) + 'px');
+}
+syncHudHeight();
+window.addEventListener('resize', syncHudHeight, { passive: true });
+window.addEventListener('orientationchange', syncHudHeight, { passive: true });
+
+// ── Live Telemetry Clock (IST & Real-Time Sync) ──
+function updateTelemetryClock() {
+  const clockEl = document.getElementById('hudLiveClock');
+  if (!clockEl) return;
+  const now = new Date();
+  const istTime = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false });
+  clockEl.textContent = `T-SYS: ${istTime} IST`;
+}
+setInterval(updateTelemetryClock, 1000);
+updateTelemetryClock();
+
+// ── Tactical Audio Synthesizer & HUD Sound Toggle ──
+class TacticalAudioEngine {
+  constructor() {
+    this.enabled = false;
+    this.ctx = null;
+  }
+  init() {
+    if (!this.ctx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) this.ctx = new AudioContext();
+    }
+  }
+  playBeep(freq = 880, duration = 0.05, type = 'sine') {
+    if (!this.enabled || !this.ctx) return;
+    try {
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + duration);
+    } catch (_) { }
+  }
+  playLock() {
+    if (!this.enabled || !this.ctx) return;
+    this.playBeep(1200, 0.04, 'square');
+    setTimeout(() => this.playBeep(1600, 0.08, 'sawtooth'), 50);
+  }
+}
+const tacticalAudio = new TacticalAudioEngine();
+
+const soundToggle = document.getElementById('termSoundToggle');
+if (soundToggle) {
+  soundToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    tacticalAudio.init();
+    tacticalAudio.enabled = !tacticalAudio.enabled;
+    soundToggle.classList.toggle('active', tacticalAudio.enabled);
+    const textSpan = soundToggle.querySelector('.sound-state-text');
+    if (textSpan) {
+      textSpan.innerHTML = tacticalAudio.enabled ? 'HUD AUDIO: <b>ON</b>' : 'HUD AUDIO: <b>OFF</b>';
+    }
+    if (tacticalAudio.enabled) tacticalAudio.playLock();
+  });
+
+  document.querySelectorAll('.btn-terminator, .btn-cyber-outline, .track-card, .faq-trigger').forEach(el => {
+    el.addEventListener('mouseenter', () => tacticalAudio.playBeep(640, 0.03, 'sine'));
+    el.addEventListener('click', () => tacticalAudio.playLock());
+  });
+}
+
+// ── Mobile Navigation Drawer & Backdrop Synchronization ──
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+const navBackdrop = document.getElementById('navBackdrop');
+
+function openNav() {
+  if (!mainNav) return;
+  mainNav.classList.add('open');
+  if (menuToggle) {
+    menuToggle.classList.add('open');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    const burger = menuToggle.querySelector('.icon-hamburger');
+    const close = menuToggle.querySelector('.icon-close');
+    if (burger) burger.style.display = 'none';
+    if (close) close.style.display = 'block';
+  }
+  if (navBackdrop) navBackdrop.classList.add('active');
+}
+
+function closeNav() {
+  if (!mainNav) return;
+  mainNav.classList.remove('open');
+  if (menuToggle) {
+    menuToggle.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    const burger = menuToggle.querySelector('.icon-hamburger');
+    const close = menuToggle.querySelector('.icon-close');
+    if (burger) burger.style.display = 'block';
+    if (close) close.style.display = 'none';
+  }
+  if (navBackdrop) navBackdrop.classList.remove('active');
+}
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mainNav.classList.contains('open') ? closeNav() : openNav();
+  });
+  if (navBackdrop) navBackdrop.addEventListener('click', closeNav);
+  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
+  document.addEventListener('click', (e) => {
+    if (!menuToggle.contains(e.target) && !mainNav.contains(e.target)) closeNav();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mainNav.classList.contains('open')) closeNav();
+  });
+}
 
 // FAQ Accordion
 $$('.faq-trigger').forEach(trigger => {
@@ -284,16 +409,165 @@ $$('.faq-trigger').forEach(trigger => {
   });
 });
 
-const deadline = new Date('2027-01-20T23:59:59+05:30').getTime();
-function updateCountdown() {
-  const difference = deadline - Date.now();
-  const items = $$('#countdown b');
-  if (!items.length) return;
-  const values = difference <= 0 ? ['00', '00', '00', '00'] : [Math.floor(difference / 86400000), Math.floor(difference / 3600000) % 24, Math.floor(difference / 60000) % 60, Math.floor(difference / 1000) % 60].map(value => String(value).padStart(2, '0'));
-  items.forEach((item, index) => item.textContent = values[index]);
+// ── Timeline-Driven HUD Status & In-Hero Countdown Engine ──
+const TIMELINE_PHASES = [
+  {
+    key: 'phase-1-reg',
+    cutoff: new Date('2027-01-20T23:59:59+05:30').getTime(),
+    timelineIndex: 0,
+    hudFull: 'PHASE 01 // TEAM REGISTRATIONS <b>OPEN</b> · CLOSES 20 JAN',
+    hudShort: 'REGISTRATIONS <b>OPEN</b>',
+    heroTagLabel: 'PHASE 01 STATUS',
+    heroTagValue: 'REGISTRATIONS OPEN',
+    countdownLabel: 'TEAM REGISTRATION COUNTDOWN',
+    countdownBadge: 'CLOSES: 20 JAN 2027 // 23:59 IST',
+  },
+  {
+    key: 'phase-2-ppt',
+    cutoff: new Date('2027-01-25T23:59:59+05:30').getTime(),
+    timelineIndex: 1,
+    hudFull: 'PHASE 02 // PPT SUBMISSIONS <b>OPEN</b> · DUE 25 JAN',
+    hudShort: 'PPT SUBMISSION <b>OPEN</b>',
+    heroTagLabel: 'PHASE 02 STATUS',
+    heroTagValue: 'PPT SUBMISSIONS OPEN',
+    countdownLabel: 'ROUND 1 PPT SUBMISSION COUNTDOWN',
+    countdownBadge: 'PPT DUE: 25 JAN 2027 // 23:59 IST',
+  },
+  {
+    key: 'phase-3-shortlist',
+    cutoff: new Date('2027-02-01T18:00:00+05:30').getTime(),
+    timelineIndex: 2,
+    hudFull: 'PHASE 03 // JURY EVALUATION <b>ACTIVE</b> · TOP 20 ON 01 FEB',
+    hudShort: 'JURY REVIEW <b>ACTIVE</b>',
+    heroTagLabel: 'PHASE 03 STATUS',
+    heroTagValue: 'JURY EVALUATION ACTIVE',
+    countdownLabel: 'TOP 20 SHORTLIST ANNOUNCEMENT',
+    countdownBadge: 'RESULTS: 01 FEB 2027 // 18:00 IST',
+  },
+  {
+    key: 'phase-4-confirm',
+    cutoff: new Date('2027-02-07T23:59:59+05:30').getTime(),
+    timelineIndex: 3,
+    hudFull: 'PHASE 04 // FINAL CONFIRMATION <b>OPEN</b> · DUE 07 FEB',
+    hudShort: 'CONFIRMATION <b>DUE 07 FEB</b>',
+    heroTagLabel: 'PHASE 04 STATUS',
+    heroTagValue: 'FINAL CONFIRMATION OPEN',
+    countdownLabel: 'FINALIST CONFIRMATION DEADLINE',
+    countdownBadge: 'DUE: 07 FEB 2027 // 23:59 IST',
+  },
+  {
+    key: 'phase-5-standby',
+    cutoff: new Date('2027-02-12T09:00:00+05:30').getTime(),
+    timelineIndex: 4,
+    hudFull: 'PHASE 05 // GRAND FINALE STANDBY · <b>12–13 FEB 2027</b>',
+    hudShort: 'FINALE <b>12–13 FEB</b>',
+    heroTagLabel: 'PHASE 05 STATUS',
+    heroTagValue: 'FINALE STANDBY',
+    countdownLabel: '24-HOUR GRAND FINALE COUNTDOWN',
+    countdownBadge: 'STARTS: 12 FEB 2027 // 09:00 IST',
+  },
+  {
+    key: 'phase-5-live',
+    cutoff: new Date('2027-02-13T18:00:00+05:30').getTime(),
+    timelineIndex: 4,
+    hudFull: 'PHASE 05 // 24-HR GRAND FINALE <b>LIVE</b> · CHENNAI',
+    hudShort: 'FINALE <b>LIVE NOW</b>',
+    heroTagLabel: 'PHASE 05 STATUS',
+    heroTagValue: '24-HR FINALE LIVE',
+    countdownLabel: '24-HR GRAND FINALE IN PROGRESS',
+    countdownBadge: 'CONCLUDES: 13 FEB 2027 // 18:00 IST',
+  },
+];
+
+const CLOSED_PHASE = {
+  key: 'concluded',
+  cutoff: Infinity,
+  timelineIndex: 5,
+  hudFull: 'QYRON’27 // NATIONAL HACKATHON <b>CONCLUDED</b>',
+  hudShort: 'EVENT <b>CONCLUDED</b>',
+  heroTagLabel: 'EVENT STATUS',
+  heroTagValue: 'HACKATHON CONCLUDED',
+  countdownLabel: 'QYRON’27 EVENT STATUS',
+  countdownBadge: 'EVENT CONCLUDED // 13 FEB 2027',
+};
+
+function getTimelineState(nowMs = Date.now()) {
+  const active = TIMELINE_PHASES.find(phase => nowMs <= phase.cutoff) || CLOSED_PHASE;
+  return {
+    phase: active,
+    remainingMs: active.cutoff === Infinity ? 0 : Math.max(0, active.cutoff - nowMs),
+  };
 }
+
+let lastPhaseKey = null;
+function applyTimelinePhase(phase) {
+  if (lastPhaseKey === phase.key) return;
+  lastPhaseKey = phase.key;
+
+  const hudFullEl = document.getElementById('hudStatusFull');
+  const hudShortEl = document.getElementById('hudStatusShort');
+  const heroStageEl = document.getElementById('heroStageStatus');
+  const stageLabel = document.getElementById('cd-stage-label');
+  const statusBadge = document.getElementById('cd-status-badge');
+
+  if (hudFullEl) hudFullEl.innerHTML = phase.hudFull;
+  if (hudShortEl) hudShortEl.innerHTML = phase.hudShort;
+  if (heroStageEl) {
+    const pulseMarkup = phase.key === 'concluded' ? '' : ' <i class="tiny-pulse"></i>';
+    heroStageEl.innerHTML = `<span>${phase.heroTagLabel}</span> <b>${phase.heroTagValue}${pulseMarkup}</b>`;
+  }
+  if (stageLabel) stageLabel.textContent = phase.countdownLabel;
+  if (statusBadge) {
+    statusBadge.textContent = phase.countdownBadge;
+    statusBadge.classList.toggle('term-badge-green', phase.key === 'concluded');
+  }
+
+  $$('.timeline-stage').forEach((stage, idx) => {
+    stage.classList.toggle('is-past-stage', idx < phase.timelineIndex);
+    stage.classList.toggle('is-active-stage', idx === phase.timelineIndex);
+  });
+}
+
+function updateCountdown(nowMs = Date.now()) {
+  const { phase, remainingMs } = getTimelineState(nowMs);
+  applyTimelinePhase(phase);
+
+  const cdDays = document.getElementById('cd-days');
+  const cdHours = document.getElementById('cd-hours');
+  const cdMins = document.getElementById('cd-mins');
+  const cdSecs = document.getElementById('cd-secs');
+
+  if (remainingMs <= 0) {
+    if (cdDays) cdDays.innerHTML = '<b>00</b>';
+    if (cdHours) cdHours.innerHTML = '<b>00</b>';
+    if (cdMins) cdMins.innerHTML = '<b>00</b>';
+    if (cdSecs) cdSecs.innerHTML = '<b>00</b>';
+    const items = $$('#countdown b');
+    if (items.length >= 4) items.forEach(item => { item.textContent = '00'; });
+    return;
+  }
+
+  const days = String(Math.floor(remainingMs / 86400000)).padStart(2, '0');
+  const hours = String(Math.floor(remainingMs / 3600000) % 24).padStart(2, '0');
+  const mins = String(Math.floor(remainingMs / 60000) % 60).padStart(2, '0');
+  const secs = String(Math.floor(remainingMs / 1000) % 60).padStart(2, '0');
+
+  if (cdDays) cdDays.innerHTML = `<b>${days}</b>`;
+  if (cdHours) cdHours.innerHTML = `<b>${hours}</b>`;
+  if (cdMins) cdMins.innerHTML = `<b>${mins}</b>`;
+  if (cdSecs) cdSecs.innerHTML = `<b>${secs}</b>`;
+
+  const items = $$('#countdown b');
+  if (items.length >= 4) {
+    items[0].textContent = days;
+    items[1].textContent = hours;
+    items[2].textContent = mins;
+    items[3].textContent = secs;
+  }
+}
+window.qyronSyncTimeline = updateCountdown;
 updateCountdown();
-setInterval(updateCountdown, 1000);
+setInterval(() => updateCountdown(), 1000);
 
 const loadingScreen = $('#loadingScreen');
 if (loadingScreen) {

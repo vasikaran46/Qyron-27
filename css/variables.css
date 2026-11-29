@@ -47,7 +47,7 @@
   --term-cyan: var(--doom-green);
   --term-steel: var(--text-muted);
 
-  --hud-height: 38px;
+  --hud-height: 36px;
   --navbar-height: 74px;
 
   color-scheme: dark;

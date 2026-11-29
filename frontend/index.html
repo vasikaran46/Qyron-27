@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#030504" />
-    <meta name="description" content="QYRON’27 — A 24-Hour National Quantum Computing & Mathematical Innovation Hackathon organized by the Department of Mathematics, Patrician College of Arts and Science, Chennai. Assemble your team. Formulate what comes next." />
+    <meta name="description" content="QYRON’27 — Question Reality. Compute Infinity. A 24-Hour National Quantum Computing & Mathematical Innovation Hackathon organized by the Department of Mathematics, Patrician College of Arts and Science, Chennai." />
     <title>QYRON’27 — National Quantum Computing &amp; Mathematical Innovation Hackathon</title>
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -15,17 +15,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/variables.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/components.css" />
-    <link rel="stylesheet" href="/css/site-sections.css" />
-    <link rel="stylesheet" href="/css/feature-components.css" />
+    <link rel="stylesheet" href="/css/variables.css?v=20261129" />
+    <link rel="stylesheet" href="/css/base.css?v=20261129" />
+    <link rel="stylesheet" href="/css/components.css?v=20261129i" />
+    <link rel="stylesheet" href="/css/site-sections.css?v=20261129i" />
+    <link rel="stylesheet" href="/css/feature-components.css?v=20261129h" />
     <link rel="stylesheet" href="/css/portal-features.css" />
     <link rel="stylesheet" href="/css/animations.css" />
     <link rel="stylesheet" href="/portal.css" />
-    <link rel="stylesheet" href="/css/doom-theme.css" />
+    <link rel="stylesheet" href="/css/doom-theme.css?v=20261129c" />
     <script src="/js/doom-cursor.js" defer></script>
-    <script src="/main.js" defer></script>
+    <script src="/main.js?v=20261129g" defer></script>
     <script src="/js/doom-eggs.js" defer></script>
   </head>
   <body>
@@ -34,6 +34,7 @@
       <div class="loading-lockup">
         PATRICIAN COLLEGE OF ARTS AND SCIENCE // DEPT. OF MATHEMATICS
         <strong>QYRON’27</strong>
+        <div style="color:var(--gold);margin-bottom:10px;letter-spacing:0.2em;">QUESTION REALITY. COMPUTE INFINITY.</div>
         <span id="bootLine">INITIALIZING NATIONAL QUANTUM HACKATHON</span>
       </div>
     </div>
@@ -43,45 +44,48 @@
     <div class="cyber-grid" aria-hidden="true"></div>
     <div class="noise" aria-hidden="true"></div>
 
-    <!-- Top HUD Telemetry Bar (Aligned with Container) -->
+    <!-- Top HUD Telemetry Bar -->
     <header class="hud-bar" id="hudTopBar">
       <div class="container">
-        <div class="hud-telemetry-item">
+        <div class="hud-telemetry-item hud-telemetry-left">
           <span class="pulse-led"></span>
           <span class="mono-tag">
-            <span class="hud-status-full">QYRON TELEMETRY <b>ONLINE</b> // QUANTUM CORE SYNCHRONIZED</span>
-            <span class="hud-status-short">QYRON GRID <b>ACTIVE</b></span>
+            <span class="hud-status-full" id="hudStatusFull">PHASE 01 // TEAM REGISTRATIONS <b>OPEN</b> · CLOSES 20 JAN</span>
+            <span class="hud-status-short" id="hudStatusShort">REGISTRATIONS <b>OPEN</b></span>
           </span>
         </div>
-        <div class="hud-telemetry-item">
-          <span class="mono-tag">DEPARTMENT OF MATHEMATICS <em>·</em> 2027</span>
-          <span class="mono-tag hud-coord" style="color:var(--gold);">[CHENNAI, INDIA // 13° 04′ N · 80° 16′ E]</span>
+        <div class="hud-telemetry-item hud-telemetry-center">
+          <span class="mono-tag">FINALE: 12–13 FEB 2027 <em>·</em> CHENNAI</span>
+          <span class="mono-tag hud-coord" id="hudLiveClock" style="color:var(--gold);">T-SYS: --:--:-- IST</span>
         </div>
-        <div class="hud-telemetry-item">
-          <span class="audio-toggle">
-            <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
-            QUANTUM COHERENCE <b>99.98%</b>
-          </span>
+        <div class="hud-telemetry-item hud-telemetry-right">
+          <button type="button" class="audio-toggle" id="termSoundToggle" title="Toggle HUD Sound Effects">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="sound-state-text">HUD AUDIO: <b>OFF</b></span>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Navigation Bar (Aligned with Container) -->
+    <!-- Main Navigation Bar -->
     <nav class="term-navbar">
-      <div class="container">
-        <a class="term-logo-wrapper" href="#home" aria-label="QYRON home">
-          <div class="term-emblem" style="padding:2px; display:flex; align-items:center; gap:6px; justify-content:center;">
-            <img src="assets/qyron-logo-doomsday.png" alt="QYRON 27 Emblem" style="width:36px; height:36px; object-fit:contain; filter:drop-shadow(0 0 6px var(--doom-green));">
-            <img src="assets/department-ramanujan-logo.png" alt="Department of Mathematics - Ramanujan Association" style="width:32px; height:32px; object-fit:contain; border-radius:50%;">
-          </div>
-          <div>
-            <div class="term-brand-name">QYRON<span>'27</span></div>
-            <div class="term-brand-sub">PATRICIAN COLLEGE · DEPT. OF MATHEMATICS</div>
-          </div>
-        </a>
+      <div class="container term-nav-container">
+        <!-- Zone 1: Brand / Identity (Left) -->
+        <div class="nav-zone-left">
+          <a class="term-logo-wrapper" href="#home" aria-label="QYRON home">
+            <div class="term-emblem">
+              <img src="assets/patrician-college-logo.jpg" alt="Patrician College of Arts and Science" class="emblem-college">
+              <img src="assets/department-ramanujan-logo.png" alt="Department of Mathematics - Ramanujan Association" class="emblem-dept">
+              <img src="assets/qyron-logo-doomsday.png" alt="QYRON 27 Emblem" class="emblem-qyron">
+            </div>
+            <div class="term-brand-text">
+              <div class="term-brand-name">QYRON<span>'27</span></div>
+              <div class="term-brand-sub">PATRICIAN COLLEGE OF ARTS AND SCIENCE</div>
+            </div>
+          </a>
+        </div>
 
-        <button class="mobile-nav-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-
+        <!-- Zone 2: Navigation Links (Center) -->
         <ul class="term-nav-links" id="mainNav">
           <li><a href="#mission" class="term-nav-link">MISSION</a></li>
           <li><a href="#tracks" class="term-nav-link">TRACKS</a></li>
@@ -91,10 +95,21 @@
           <li><a href="#fees" class="term-nav-link">FEES</a></li>
           <li><a href="#team" class="term-nav-link">DIRECTORATE</a></li>
           <li><a href="#faq" class="term-nav-link">FAQ</a></li>
-          <li><a class="button button-outline" href="assets/qyron-proposal-outline.pptx" download style="border-color:var(--doom-green);color:var(--doom-green);height:38px;padding:0 12px;font-size:10px;">PPT TEMPLATE ↓</a></li>
-          <li><a href="/register" class="btn-register">REGISTER TEAM ↗</a></li>
-          <li><a href="/login" class="button button-ghost" style="height:38px;padding:0 14px;font-size:10px;">LOGIN ↗</a></li>
+          <!-- Mobile Drawer Action Buttons -->
+          <li class="nav-drawer-action"><a class="button button-outline" href="assets/qyron-proposal-outline.pptx" download="QYRON27-Official-PPT-Template.pptx">PPT TEMPLATE ↓</a></li>
+          <li class="nav-drawer-action"><a href="/register" class="btn-register">REGISTER TEAM ↗</a></li>
+          <li class="nav-drawer-action"><a href="/login" class="button button-ghost">LOGIN ↗</a></li>
         </ul>
+
+        <!-- Zone 3: Actions & Mobile Toggle (Right) -->
+        <div class="nav-zone-right">
+          <div class="term-nav-actions">
+            <a class="button button-outline" href="assets/qyron-proposal-outline.pptx" download="QYRON27-Official-PPT-Template.pptx">PPT TEMPLATE ↓</a>
+            <a href="/register" class="btn-register">REGISTER TEAM ↗</a>
+            <a href="/login" class="button button-ghost">LOGIN ↗</a>
+          </div>
+          <button class="mobile-nav-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+        </div>
       </div>
     </nav>
 
@@ -124,24 +139,23 @@
             <!-- Left Column: Copy -->
             <div class="hero-copy">
               <div class="hero-badge-group">
-                <span class="term-badge term-badge-gold">NATIONAL LEVEL // 2027</span>
-                <span class="term-badge"><span class="pulse-led"></span>24-HOUR QUANTUM COMPUTING HACKATHON</span>
+                <span class="term-badge">24-HOUR QUANTUM COMPUTING HACKATHON</span>
                 <span class="term-badge">12—13 FEB 2027</span>
                 <span class="term-badge">TEAMS OF 2—4 MEMBERS</span>
               </div>
 
               <h1 aria-label="QYRON '27"><span class="hero-name">QYRON</span><span class="hero-year-mark">'27</span></h1>
 
-              <div class="hero-tagline">24-HOUR NATIONAL QUANTUM COMPUTING &amp; MATHEMATICAL INNOVATION HACKATHON</div>
+              <div class="hero-motto">— QUESTION REALITY. COMPUTE INFINITY. —</div>
 
               <p class="hero-lede">
-                Organized by the <strong>Department of Mathematics, Patrician College of Arts and Science, Chennai</strong>. A premier 24-hour national hackathon bringing together college students to explore mathematics and quantum computing. Teams work on quantum circuits, cryptography, error correction, and mathematical modeling. Two competitive rounds, with the top 20 teams advancing to the on-campus finale.
+                Organized by the <strong>Department of Mathematics, Patrician College of Arts and Science, Chennai</strong>. A premier 24-hour national hackathon bringing together college students to explore mathematics and quantum computing. Teams work on quantum circuits, cryptography, error correction, and mathematical modeling.
               </p>
 
               <div class="hero-actions">
                 <a class="button button-primary" href="/register">REGISTER YOUR TEAM <span>↗</span></a>
                 <a class="button button-ghost" href="/login">PARTICIPANT LOGIN <span>↗</span></a>
-                <a class="button button-outline" href="assets/qyron-proposal-outline.pptx" download style="border-color:var(--doom-green);color:var(--doom-green);">DOWNLOAD PPT OUTLINE <span>↓</span></a>
+                <a class="button button-outline" href="assets/qyron-proposal-outline.pptx" download="QYRON27-Official-PPT-Template.pptx" style="border-color:var(--doom-green);color:var(--doom-green);">DOWNLOAD PPT TEMPLATE <span>↓</span></a>
               </div>
 
               <!-- In-Hero Countdown Box -->
@@ -153,15 +167,25 @@
                 <div class="countdown-header">
                   <div class="countdown-title">
                     <span class="pulse-led"></span>
-                    <span>REGISTRATION &amp; ROUND 1 SUBMISSION DEADLINE</span>
+                    <span id="cd-stage-label">TEAM REGISTRATION COUNTDOWN</span>
                   </div>
-                  <span class="term-badge term-badge-gold">CLOSES: 20 JAN 2027 // 23:59 IST</span>
+                  <span class="term-badge term-badge-gold" id="cd-status-badge">CLOSES: 20 JAN 2027 // 23:59 IST</span>
                 </div>
                 <div class="countdown-digits" id="countdown">
                   <div class="digit-card"><b>--</b><small>DAYS</small></div>
                   <div class="digit-card"><b>--</b><small>HOURS</small></div>
                   <div class="digit-card"><b>--</b><small>MINS</small></div>
                   <div class="digit-card"><b>--</b><small>SECS</small></div>
+                </div>
+                <div class="countdown-milestones">
+                  <div class="countdown-milestone">
+                    <small>TEAM REGISTRATION</small>
+                    <strong>20 JAN 2027 · 23:59 IST</strong>
+                  </div>
+                  <div class="countdown-milestone countdown-milestone-ppt">
+                    <small>ROUND 1 PPT SUBMISSION</small>
+                    <strong>25 JAN 2027 · 23:59 IST</strong>
+                  </div>
                 </div>
               </div>
             </div>
@@ -182,19 +206,11 @@
                   <div class="ring ring-c"></div>
                   <div class="singularity-cross">✦</div>
                 </div>
-                <div class="hud-data-tag hud-data-tag-2">
-                  <span>ROUND 1 STATUS</span> <b>REGISTRATIONS OPEN <i class="tiny-pulse"></i></b>
+                <div class="hud-data-tag hud-data-tag-2" id="heroStageStatus">
+                  <span>PHASE 01 STATUS</span> <b>REGISTRATIONS OPEN <i class="tiny-pulse"></i></b>
                 </div>
               </div>
             </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-bottom">
-            <span>SCROLL TO EXPLORE CHALLENGE TRACKS</span>
-            <span class="scroll-mark">↓</span>
-            <span class="hero-bottom-right">// PATRICIAN COLLEGE OF ARTS AND SCIENCE // DEPT. OF MATHEMATICS</span>
           </div>
         </div>
       </section>
@@ -252,10 +268,10 @@
               <div>
                 <h3>FOUR TRACKS. TWO ROUNDS. ONE GRAND STAGE.</h3>
                 <p>
-                  Transform mathematical principles into working quantum algorithms. Teams choose one of four tracks, submit an initial presentation proposal, and compete for a spot among the top 20 teams invited to the 24-hour on-campus finale:
+                  <strong style="color:var(--doom-green);">Question Reality. Compute Infinity.</strong> Transform mathematical principles into working quantum algorithms. Teams choose one of four tracks, submit an initial presentation proposal, and compete for a spot among the top 20 teams invited to the 24-hour on-campus finale:
                 </p>
                 <div class="mission-meta">
-                  <span class="term-badge"><span class="pulse-led"></span>TRACK 01: QUANTUM SUPERPOSITION &amp; CIRCUIT MODELING</span>
+                  <span class="term-badge">TRACK 01: QUANTUM SUPERPOSITION &amp; CIRCUIT MODELING</span>
                   <span class="term-badge">TRACK 02: QUANTUM ALGORITHMS, CRYPTOGRAPHY &amp; SECURITY</span>
                   <span class="term-badge">TRACK 03: QUANTUM ERROR CORRECTION &amp; OPTIMIZATION</span>
                   <span class="term-badge term-badge-gold">TRACK 04: OPEN MATHEMATICAL MODELING &amp; COMPUTING</span>
@@ -525,21 +541,20 @@
               <div class="hud-corner hud-corner-bl"></div>
               <div class="hud-corner hud-corner-br"></div>
               <div class="submission-panel-head">
-                <span>OFFICIAL PROPOSAL FORMAT // 7 SECTIONS</span>
+                <span>OFFICIAL PROPOSAL FORMAT // 6 SECTIONS</span>
                 <span>10 MB MAX</span>
               </div>
               <ol>
-                <li><b>01</b><span><strong>Team &amp; project</strong><small>Project title, team name, member names, institution</small></span></li>
-                <li><b>02</b><span><strong>Problem statement</strong><small>Who is affected and why the problem matters</small></span></li>
-                <li><b>03</b><span><strong>Mathematical framing</strong><small>Model, assumptions, variables, operators</small></span></li>
-                <li><b>04</b><span><strong>Proposed solution</strong><small>Quantum circuit, algorithm, workflow, or prototype concept</small></span></li>
-                <li><b>05</b><span><strong>Validation &amp; feasibility</strong><small>Simulations, constraints, tools, and considerations</small></span></li>
-                <li><b>06</b><span><strong>Impact &amp; next steps</strong><small>Expected outcomes, scalability, and implementation roadmap</small></span></li>
-                <li><b>07</b><span><strong>References &amp; acknowledgements</strong><small>Sources, datasets, tools, and citations</small></span></li>
+                <li><b>01</b><span><strong>Team &amp; project</strong></span></li>
+                <li><b>02</b><span><strong>Problem statement</strong></span></li>
+                <li><b>03</b><span><strong>Proposed solution</strong></span></li>
+                <li><b>04</b><span><strong>Validation &amp; feasibility</strong></span></li>
+                <li><b>05</b><span><strong>Impact &amp; next steps</strong></span></li>
+                <li><b>06</b><span><strong>References &amp; acknowledgements</strong></span></li>
               </ol>
               <div class="template-actions">
-                <a class="button button-outline" href="assets/qyron-proposal-outline.pptx" download>DOWNLOAD PPT OUTLINE <span>↓</span></a>
-                <span>Use the outline as a guide; export as PPT/PPTX or PDF.</span>
+                <a class="button button-outline" href="assets/qyron-proposal-outline.pptx" download="QYRON27-Official-PPT-Template.pptx">DOWNLOAD PPT TEMPLATE <span>↓</span></a>
+                <span>Use the official 6-slide template; export as PPT/PPTX or PDF.</span>
               </div>
             </div>
 
@@ -548,7 +563,7 @@
               <div class="hud-corner hud-corner-br"></div>
               <div class="upload-icon">↑</div>
               <h3>SUBMISSION CHECK</h3>
-              <p>Before uploading, confirm that your file opens, stays within 10 MB, includes all seven sections, and cites external sources.</p>
+              <p>Before uploading, confirm that your file opens, stays within 10 MB, includes all six sections, and cites external sources.</p>
               <div class="upload-deadline">
                 <span>DEADLINE</span>
                 <b>25 JAN 2027 <small>· 11:59 PM IST</small></b>
@@ -594,7 +609,7 @@
               <div class="protocol-number">02 <span>SELECTION</span></div>
               <div class="protocol-art art-select"><span>20</span><i class="target t1"></i><i class="target t2"></i></div>
               <h3>EVALUATION &amp; SHORTLIST</h3>
-              <p>Submit your 7-section presentation slides by the deadline. The judging panel will evaluate all proposals and shortlist the top 20 teams.</p>
+              <p>Submit your 6-section presentation slides by the deadline. The judging panel will evaluate all proposals and shortlist the top 20 teams.</p>
               <div class="protocol-foot">SHORTLISTED TEAMS <b>20 MAX</b></div>
             </article>
 
@@ -662,7 +677,7 @@
               <div class="timeline-info">
                 <div class="timeline-date-badge" style="color:var(--doom-green);">12—13 FEBRUARY 2027</div>
                 <h4 class="timeline-stage-title">Phase 05 // 24-Hour Grand Finale</h4>
-                <p>24 hours of continuous innovation. Thirty shortlisted teams live at Patrician College of Arts and Science, Chennai.</p>
+                <p>24 hours of continuous innovation. Twenty shortlisted teams live at Patrician College of Arts and Science, Chennai.</p>
               </div>
             </article>
           </div>
@@ -875,7 +890,7 @@
             </div>
             <div class="faq-item">
               <button type="button" class="faq-trigger"><span>What do we submit for Round 1?</span><span class="faq-icon">+</span></button>
-              <div class="faq-content"><p>Submit your team's project proposal as a PPT, PPTX, or PDF document (max 10 MB) adhering to the official 7-section outline. The submission deadline is <strong>January 25, 2027 at 11:59 PM IST</strong> via your Participant Portal.</p></div>
+              <div class="faq-content"><p>Submit your team's project proposal as a PPT, PPTX, or PDF document (max 10 MB) adhering to the official 6-section template. The submission deadline is <strong>January 25, 2027 at 11:59 PM IST</strong> via your Participant Portal.</p></div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-trigger"><span>How does the two-tier payment structure work?</span><span class="faq-icon">+</span></button>
@@ -900,7 +915,7 @@
           <span class="term-badge" style="margin-bottom:20px;display:inline-flex;">
             <span class="pulse-led"></span>NATIONAL FINALE // 12—13 FEB 2027
           </span>
-          <h2>THE FUTURE<br />IS <span>UNSOLVED.</span></h2>
+          <h2>QUESTION REALITY.<br /><span>COMPUTE INFINITY.</span></h2>
           <p>Bring your best collegiate minds. Formulate your quantum circuits and mathematical models. Solve what comes next.</p>
           <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
             <a class="button button-primary" href="/register">ASSEMBLE YOUR TEAM <span>↗</span></a>
@@ -922,10 +937,10 @@
               <img src="assets/qyron-logo-doomsday.png" alt="QYRON 27 Emblem" style="width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 0 8px var(--doom-green));">
               <div>
                 <div class="term-brand-name">QYRON<span>'27</span></div>
-                <p class="footer-tagline">PATRICIAN COLLEGE OF ARTS AND SCIENCE // DEPT. OF MATHEMATICS</p>
+                <p class="footer-tagline">QUESTION REALITY. COMPUTE INFINITY.</p>
               </div>
             </div>
-            <p class="footer-brand-desc">A mathematics-powered quantum computing hackathon from the Department of Mathematics. Assemble your team. Solve what comes next.</p>
+            <p class="footer-brand-desc">A 24-hour national mathematics &amp; quantum computing hackathon from the Department of Mathematics, Patrician College. Question Reality. Compute Infinity.</p>
           </div>
           <div>
             <h5>Direct Commands</h5>
@@ -938,13 +953,13 @@
               <li><a href="/login">Portal Login ↗</a></li>
               <li><a href="/participant">Participant Dashboard ↗</a></li>
               <li><a href="/admin">Admin Directorate ↗</a></li>
-              <li><a href="assets/qyron-proposal-outline.pptx" download style="color:var(--doom-green);">Download PPT Template</a></li>
+              <li><a href="assets/qyron-proposal-outline.pptx" download="QYRON27-Official-PPT-Template.pptx" style="color:var(--doom-green);">Download PPT Template</a></li>
             </ul>
           </div>
           <div>
             <h5>Organized By</h5>
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-              <img src="assets/patrician-college-logo.jpg" alt="Patrician College" style="width:36px; height:36px; border-radius:50%; border:1px solid var(--doom-green);">
+              <img src="assets/patrician-college-logo.jpg" alt="Patrician College" style="width:40px; height:40px; object-fit:contain; mix-blend-mode:lighten;">
               <img src="assets/department-ramanujan-logo.png" alt="Dept of Maths - Ramanujan Association" style="width:34px; height:34px;">
             </div>
             <p class="footer-org">
@@ -964,7 +979,7 @@
     <div class="modal-backdrop" id="modalBackdrop" hidden>
       <section class="portal-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-        <div class="modal-kicker">QYRON’27 // PARTICIPANT ACCESS</div>
+        <div class="modal-kicker">QYRON’27 // QUESTION REALITY. COMPUTE INFINITY.</div>
         <div id="modalContent"></div>
       </section>
     </div>

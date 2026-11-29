@@ -1070,6 +1070,6 @@ async def download_idea_template():
 
     return FileResponse(
         path=str(ppt_path),
-        filename="qyron-proposal-outline.pptx",
+        filename="QYRON27-Official-PPT-Template.pptx",
         media_type="application/vnd.openxmlformats-officedocument.presentationml.presentation"
     )

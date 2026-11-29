@@ -18,14 +18,14 @@
 .rubric-list b{color:var(--gold);font:11px var(--mono);text-align:right}.rubric-list i{grid-column:1/-1;height:3px;background:#16211a}.rubric-list u{display:block;height:100%;background:linear-gradient(90deg,var(--cloak-green),var(--doom-green));box-shadow:0 0 9px rgba(46,204,113,.4);text-decoration:none}
 .disqualification-note{max-width:830px;color:#9fada4;font:500 14px/1.6 var(--body);margin:20px 0 0}.disqualification-note b{color:#f0d68b}
 .submission-panel{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:stretch}
-.submission-outline{padding:20px 25px}
+.submission-outline{padding:22px 25px;display:flex;flex-direction:column}
 .submission-panel-head{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid rgba(201,162,39,.25);color:var(--gold);font:9px var(--mono);letter-spacing:.1em}
 .submission-outline ol{list-style:none;padding:4px 0 0;margin:0;counter-reset:none}
-.submission-outline li{display:flex;align-items:center;gap:14px;padding:9px 2px;border-bottom:1px solid rgba(216,224,220,.07)}
+.submission-outline li{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid rgba(216,224,220,.07)}
 .submission-outline li>b{color:var(--doom-green);font:11px var(--mono)}
 .submission-outline li strong{display:block;color:#e1e9e4;font:600 15px var(--body)}
 .submission-outline li small{display:block;color:#95a39a;font:400 12px var(--body)}
-.template-actions{display:flex;align-items:center;gap:14px;margin-top:17px}
+.template-actions{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px}
 .template-actions .button{min-width:240px}.template-actions>span{color:#95a39a;font:11px var(--body)}
 .upload-check-card{padding:25px;display:flex;flex-direction:column;align-items:flex-start}
 .upload-icon{width:42px;height:42px;border:1px solid var(--gold);color:var(--doom-green);display:grid;place-items:center;font:26px var(--orbitron);clip-path:polygon(0 0,100% 0,100% 77%,77% 100%,0 100%)}
@@ -72,4 +72,4 @@
 .admin-actions{display:flex;gap:9px;margin:10px 0}.admin-actions .button{height:34px;padding:0 11px;font-size:8px}
 .shortlist-toggle{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:0 13px;font:8px var(--mono);cursor:pointer}.shortlist-toggle.is-selected{border-color:var(--doom-green);color:var(--doom-green)}.shortlist-toggle:disabled{opacity:.45;cursor:not-allowed}
 .admin-payments{border-top:1px solid rgba(201,162,39,.15);padding-top:8px}.admin-payments>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;color:#a7b4ac;font:8px var(--mono)}.admin-payments>div>span{margin-right:auto}.admin-payments button{border:1px solid rgba(46,204,113,.35);background:transparent;color:var(--doom-green);padding:5px 7px;cursor:pointer;font:7px var(--mono)}.admin-payments button[data-status=rejected]{border-color:rgba(231,121,103,.4);color:#efa092}
-@media(max-width:760px){.rules-heading,.submission-heading{display:block}.rules-heading h2,.submission-heading h2{font-size:58px;margin-bottom:20px}.rules-heading p,.submission-heading p{font-size:15px}.rules-grid{grid-template-columns:1fr}.rules-card{min-height:0}.rubric-block{grid-template-columns:1fr;gap:18px}.submission-panel{grid-template-columns:1fr}.upload-check-card{min-height:330px}.dashboard-columns{grid-template-columns:1fr}.dashboard-summary,.admin-stats{grid-template-columns:1fr 1fr}.admin-toolbar{align-items:flex-start;flex-direction:column}.score-grid{grid-template-columns:repeat(3,1fr)}.template-actions{align-items:flex-start;flex-direction:column}.template-actions .button{width:100%;min-width:0}}
+@media(max-width:960px){.rules-heading,.submission-heading{display:block}.rules-heading h2,.submission-heading h2{font-size:clamp(38px,8vw,58px);margin-bottom:20px}.rules-heading p,.submission-heading p{font-size:15px}.rules-grid{grid-template-columns:1fr}.rules-card{min-height:0}.rubric-block{grid-template-columns:1fr;gap:18px}.submission-panel{grid-template-columns:1fr}.upload-check-card{min-height:330px}.dashboard-columns{grid-template-columns:1fr}.dashboard-summary,.admin-stats{grid-template-columns:1fr 1fr}.admin-toolbar{align-items:flex-start;flex-direction:column}.score-grid{grid-template-columns:repeat(3,1fr)}.template-actions{align-items:flex-start;flex-direction:column}.template-actions .button{width:100%;min-width:0}}

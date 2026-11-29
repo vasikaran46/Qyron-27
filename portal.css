@@ -14,14 +14,17 @@
   position: sticky;
   top: var(--hud-height);
   z-index: 90;
-  height: var(--navbar-height);
+  min-height: var(--navbar-height);
   background: rgba(4, 8, 6, 0.94);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--steel-border);
-  padding: 0 5%;
+  padding: 8px clamp(16px, 2.8vw, 44px);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .portal-brand {
@@ -86,6 +89,27 @@
   border: 1px solid var(--steel-border);
   padding: 40px;
   box-shadow: 0 20px 80px rgba(0, 0, 0, 0.75);
+}
+
+.portal-motto-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(57, 255, 20, 0.16);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.portal-motto-bar strong {
+  color: var(--doom-green);
+  font-weight: 700;
 }
 
 /* Modal styles for index.html modal */
@@ -823,6 +847,13 @@
   .member-row {
     grid-template-columns: 1fr;
   }
+  .portal-tabs {
+    gap: 2px;
+  }
+  .portal-tabs button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -844,10 +875,17 @@
     display: block;
   }
   .portal-master-card {
-    padding: 18px 12px;
+    padding: 16px 12px;
   }
   .btn-back-home {
     font-size: 10px;
     padding: 6px 10px;
+  }
+  .portal-container {
+    padding: 0 14px;
+    margin: 24px auto 50px;
+  }
+  .dashboard-summary, .admin-stats {
+    grid-template-columns: 1fr;
   }
 }

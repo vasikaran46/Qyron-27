@@ -82,7 +82,7 @@ QYRON 27/
 │   ├── department-phoenix-logo.png  # Department crest alias
 │   ├── patrician-college-logo.jpg   # Patrician College official crest
 │   ├── qyron-logo-doomsday.png      # QYRON'27 event brand mark
-│   ├── qyron-proposal-outline.pptx  # Standardized 7-slide proposal template
+│   ├── qyron-proposal-outline.pptx  # Standardized 6-slide proposal template
 │   ├── upi-qr-scanner.jpg           # Institutional UPI QR code scanner image
 │   └── ...                          # Team & organizer portraits
 ├── backend/                         # FastAPI application backend
@@ -240,7 +240,7 @@ Open `http://127.0.0.1:8000` in your web browser.
 | `/login` | `login.html` | Participant portal sign-in page |
 | `/portal` | `portal.html` | Main participant portal for proposal submission & status tracking |
 | `/admin` | `admin.html` | Organizers portal & UPI Payment Verification Desk |
-| `/download/idea-template` | API | Serves the official 7-slide `.pptx` proposal outline |
+| `/download/idea-template` | API | Serves the official 6-slide `.pptx` proposal template |
 | `/api/health` | API | Service health check |
 | `/api/event` | API | Event metadata, track information, milestones & deadlines |
 
