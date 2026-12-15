@@ -32,15 +32,15 @@ function closeModal() {
 function renderRegistration() {
   modalContent.innerHTML = `
     <h2 id="modalTitle">ASSEMBLE YOUR <span>TEAM.</span></h2>
-    <p class="modal-subtitle">Register all 2–4 members together. The ₹150 team fee is due during the first-round registration.</p>
+    <p class="modal-subtitle">Register all 2–4 members together. The ₹200 team fee is due during the first-round registration.</p>
     <form id="registrationForm">
       <div class="form-grid">
         <div class="field"><label for="teamName">TEAM NAME</label><input id="teamName" name="teamName" required maxlength="70" placeholder="e.g. Theorem Keepers" /></div>
         <div class="field"><label for="college">COLLEGE / INSTITUTION</label><input id="college" name="college" required maxlength="120" placeholder="Your institution" /><small style="color:var(--toxic-lime);font-size:10px;display:block;margin-top:4px;">※ Inter-college participation is NOT allowed. All members must be from the same college.</small></div>
-        <div class="field full"><label for="challengeTrack">CHALLENGE TRACK</label><select id="challengeTrack" name="track"><option value="">Challenge tracks to be announced</option></select></div>
+        <div class="field full"><label for="challengeTrack">PROBLEM STATEMENT</label><select id="challengeTrack" name="track"><option value="1. Quantum Cryptography">1. Quantum Cryptography</option><option value="2. Quantum AI & Machine Learning">2. Quantum AI &amp; Machine Learning</option><option value="3. Quantum Optimization">3. Quantum Optimization</option><option value="4. Quantum Simulation">4. Quantum Simulation</option><option value="5. Q-ALLOCATE: Intelligent Resource & Timetable Optimization">5. Q-ALLOCATE — Intelligent Resource &amp; Timetable Optimization</option><option value="6. Open Innovation">6. Open Innovation</option></select></div>
       </div>
       <div class="member-fields"><h3>TEAM ROSTER <span id="memberCount">2 MEMBERS</span></h3><div id="memberRows"></div><button type="button" class="roster-add" id="addMember">＋ ADD MEMBER</button><p class="member-help">The first member is the team lead and registration contact.</p></div>
-      <div class="upload-box">FIRST ROUND FEE · ₹150 PER TEAM <em>Payment method will be shared by the organizers. Registration deadline: Jan 20, 2027 · 11:59 PM IST.</em></div>
+      <div class="upload-box">FIRST ROUND FEE · ₹200 PER TEAM <em>Includes a free 6-day workshop (26–31 Jan 2027) for all team members. Registration deadline: Jan 20, 2027 · 11:59 PM IST.</em></div>
       <button class="button button-primary form-submit" type="submit">CONTINUE TO REGISTRATION <span>↗</span></button>
       <p class="form-notice" id="formNotice" aria-live="polite">Sign in with the first roster member’s email before submitting the complete team.</p>
       <button class="auth-switch" type="button" id="teamAccount">SIGN IN OR CREATE A PARTICIPANT ACCOUNT</button>
@@ -72,7 +72,7 @@ function renderRegistration() {
     });
     $('#formNotice').textContent = 'Submitting complete roster…';
     apiRequest('/api/participant/teams', { method: 'POST', body: JSON.stringify({ name: $('#teamName').value.trim(), college: $('#college').value.trim(), members: roster }) })
-      .then(() => { showToast('Team registered · ₹150 team payment pending'); return apiRequest('/api/participant/dashboard'); })
+      .then(() => { showToast('Team registered · ₹200 team payment pending'); return apiRequest('/api/participant/dashboard'); })
       .then(data => renderParticipantDashboard(data))
       .catch(error => { $('#formNotice').textContent = error.message; });
   });
@@ -138,7 +138,7 @@ function renderSignup() {
 }
 
 function sampleParticipantData() {
-  return { team: { id: 'preview-01', name: 'Theorem Keepers', college: 'QYRON Demo College', registration_status: 'shortlisted' }, members: [{ full_name: 'A. Example', email: 'lead@example.edu', student_id: 'DEMO-01', is_team_lead: true }, { full_name: 'B. Example', email: 'member2@example.edu', student_id: 'DEMO-02' }, { full_name: 'C. Example', email: 'member3@example.edu', student_id: 'DEMO-03' }, { full_name: 'D. Example', email: 'member4@example.edu', student_id: 'DEMO-04' }], payments: [{ stage: 'registration', amount_inr: 150, status: 'verified' }, { stage: 'shortlisted', amount_inr: 350, status: 'pending', member_name: 'A. Example', member_email: 'lead@example.edu' }], submission: { original_filename: 'theorem-keepers-proposal.pdf', size_bytes: 1834000, submitted_at: '2027-01-24T14:30:00+05:30' }, shortlist: { selected: true } };
+  return { team: { id: 'preview-01', name: 'Theorem Keepers', college: 'QYRON Demo College', registration_status: 'shortlisted' }, members: [{ full_name: 'A. Example', email: 'lead@example.edu', student_id: 'DEMO-01', is_team_lead: true }, { full_name: 'B. Example', email: 'member2@example.edu', student_id: 'DEMO-02' }, { full_name: 'C. Example', email: 'member3@example.edu', student_id: 'DEMO-03' }, { full_name: 'D. Example', email: 'member4@example.edu', student_id: 'DEMO-04' }], payments: [{ stage: 'registration', amount_inr: 200, status: 'verified' }, { stage: 'shortlisted', amount_inr: 350, status: 'pending', member_name: 'A. Example', member_email: 'lead@example.edu' }], submission: { original_filename: 'theorem-keepers-proposal.pdf', size_bytes: 1834000, submitted_at: '2027-01-24T14:30:00+05:30' }, shortlist: { selected: true } };
 }
 
 async function loadParticipantDashboard() {
@@ -158,7 +158,7 @@ function renderParticipantDashboard(data, preview = false) {
   const regPayment = (data.payments || []).find(item => item.stage === 'registration');
   const memberPayments = (data.payments || []).filter(item => item.stage === 'shortlisted');
   const status = data.shortlist?.selected === true ? 'SHORTLISTED' : data.shortlist?.selected === false ? 'NOT SHORTLISTED' : 'UNDER REVIEW';
-  modalContent.innerHTML = `<div class="portal-topline"><span>${preview ? 'SAMPLE PREVIEW · ACTIONS NOT SAVED' : 'PARTICIPANT DASHBOARD'}</span><button data-signout>${preview ? 'Close preview' : 'Sign out'}</button></div><h2 id="modalTitle">${escapeHTML(team.name)} <span>// TEAM DASHBOARD</span></h2><p class="modal-subtitle">${escapeHTML(team.college)} · ${data.members?.length || 0} registered members</p><div class="dashboard-summary"><div><small>REGISTRATION FEE</small><b>${escapeHTML(regPayment?.status || 'pending').toUpperCase()}</b></div><div><small>PROPOSAL</small><b>${data.submission ? 'RECEIVED' : 'NOT UPLOADED'}</b></div><div><small>SHORTLIST</small><b>${status}</b></div><div><small>FINAL ROUND FEES</small><b>${memberPayments.length ? memberPayments.filter(item => item.status === 'verified').length + '/' + memberPayments.length + ' PAID' : 'IF SHORTLISTED'}</b></div></div><div class="dashboard-columns"><section class="dashboard-card"><div class="dashboard-card-title"><span>TEAM ROSTER</span><b>${data.members?.length || 0} / 6</b></div><ul class="roster-list">${(data.members || []).map(member => `<li><span class="roster-avatar">${escapeHTML(member.full_name?.slice(0, 1)?.toUpperCase())}</span><span><strong>${escapeHTML(member.full_name)} ${member.is_team_lead ? '<i>LEAD</i>' : ''}</strong><small>${escapeHTML(member.email)} · ${escapeHTML(member.student_id)}</small></span></li>`).join('')}</ul></section><section class="dashboard-card"><div class="dashboard-card-title"><span>SUBMISSION RECEIPT</span><b>${data.submission ? 'RECEIVED' : 'PENDING'}</b></div>${data.submission ? `<p class="receipt-file">▤ ${escapeHTML(data.submission.original_filename)}</p><p class="receipt-detail">${(data.submission.size_bytes / 1048576).toFixed(2)} MB · ${new Date(data.submission.submitted_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</p>` : '<p class="receipt-detail">PPT, PPTX, or PDF · 10 MB maximum</p>'}<form id="submissionUpload" class="upload-form"><label for="proposalFile">${data.submission ? 'REPLACE PROPOSAL' : 'UPLOAD PROPOSAL'}</label><input id="proposalFile" type="file" accept=".ppt,.pptx,.pdf,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" required ${preview ? 'disabled' : ''}/><button class="button button-outline" type="submit" ${preview ? 'disabled' : ''}>${data.submission ? 'REPLACE FILE' : 'UPLOAD FILE'} ↗</button><p id="uploadNotice" class="form-notice" aria-live="polite">Deadline: Jan 25, 2027 · 11:59 PM IST · max 10 MB</p></form></section></div><section class="dashboard-card payment-ledger"><div class="dashboard-card-title"><span>PAYMENT TRACKER</span><b>₹150 / TEAM · ₹350 / MEMBER IF SHORTLISTED</b></div>${renderPaymentRows(data.payments || [], data, preview) || '<p class="receipt-detail">Payment status will appear here after registration.</p>'}</section>`;
+  modalContent.innerHTML = `<div class="portal-topline"><span>${preview ? 'SAMPLE PREVIEW · ACTIONS NOT SAVED' : 'PARTICIPANT DASHBOARD'}</span><button data-signout>${preview ? 'Close preview' : 'Sign out'}</button></div><h2 id="modalTitle">${escapeHTML(team.name)} <span>// TEAM DASHBOARD</span></h2><p class="modal-subtitle">${escapeHTML(team.college)} · ${data.members?.length || 0} registered members</p><div class="dashboard-summary"><div><small>REGISTRATION FEE</small><b>${escapeHTML(regPayment?.status || 'pending').toUpperCase()}</b></div><div><small>PROPOSAL</small><b>${data.submission ? 'RECEIVED' : 'NOT UPLOADED'}</b></div><div><small>SHORTLIST</small><b>${status}</b></div><div><small>FINAL ROUND FEES</small><b>${memberPayments.length ? memberPayments.filter(item => item.status === 'verified').length + '/' + memberPayments.length + ' PAID' : 'IF SHORTLISTED'}</b></div></div><div class="dashboard-columns"><section class="dashboard-card"><div class="dashboard-card-title"><span>TEAM ROSTER</span><b>${data.members?.length || 0} / 6</b></div><ul class="roster-list">${(data.members || []).map(member => `<li><span class="roster-avatar">${escapeHTML(member.full_name?.slice(0, 1)?.toUpperCase())}</span><span><strong>${escapeHTML(member.full_name)} ${member.is_team_lead ? '<i>LEAD</i>' : ''}</strong><small>${escapeHTML(member.email)} · ${escapeHTML(member.student_id)}</small></span></li>`).join('')}</ul></section><section class="dashboard-card"><div class="dashboard-card-title"><span>SUBMISSION RECEIPT</span><b>${data.submission ? 'RECEIVED' : 'PENDING'}</b></div>${data.submission ? `<p class="receipt-file">▤ ${escapeHTML(data.submission.original_filename)}</p><p class="receipt-detail">${(data.submission.size_bytes / 1048576).toFixed(2)} MB · ${new Date(data.submission.submitted_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST</p>` : '<p class="receipt-detail">PPT, PPTX, or PDF · 10 MB maximum</p>'}<form id="submissionUpload" class="upload-form"><label for="proposalFile">${data.submission ? 'REPLACE PROPOSAL' : 'UPLOAD PROPOSAL'}</label><input id="proposalFile" type="file" accept=".ppt,.pptx,.pdf,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" required ${preview ? 'disabled' : ''}/><button class="button button-outline" type="submit" ${preview ? 'disabled' : ''}>${data.submission ? 'REPLACE FILE' : 'UPLOAD FILE'} ↗</button><p id="uploadNotice" class="form-notice" aria-live="polite">Deadline: Jan 25, 2027 · 11:59 PM IST · max 10 MB</p></form></section></div><section class="dashboard-card payment-ledger"><div class="dashboard-card-title"><span>PAYMENT TRACKER</span><b>₹200 / TEAM · ₹350 / MEMBER IF SHORTLISTED</b></div>${renderPaymentRows(data.payments || [], data, preview) || '<p class="receipt-detail">Payment status will appear here after registration.</p>'}</section>`;
   bindSignOut(preview);
   $('#submissionUpload')?.addEventListener('submit', async event => {
     event.preventDefault();
@@ -194,9 +194,9 @@ function renderPaymentRows(payments, data, preview) {
 function sampleAdminData() {
   return {
     shortlist_limit: 20, shortlisted_count: 19, teams: [
-      { id: 'demo-a', name: 'Theorem Keepers', college: 'QYRON Demo College', registration_status: 'under_review', members: [{ full_name: 'A. Example', email: 'lead@example.edu', is_team_lead: true }, { full_name: 'B. Example', email: 'member@example.edu' }], submission: { original_filename: 'proposal-a.pdf', size_bytes: 1834000 }, shortlist: null, payments: [{ id: 'pay-a', stage: 'registration', amount_inr: 150, status: 'submitted', payment_reference: 'DEMO-150-A' }], reviews: [] },
-      { id: 'demo-b', name: 'Vector Vanguard', college: 'North Demo Institute', registration_status: 'shortlisted', members: [{ full_name: 'C. Example', email: 'lead2@example.edu', is_team_lead: true }, { full_name: 'D. Example', email: 'member2@example.edu' }, { full_name: 'E. Example', email: 'member3@example.edu' }, { full_name: 'F. Example', email: 'member4@example.edu' }], submission: { original_filename: 'vector-vanguard.pptx', size_bytes: 2534000 }, shortlist: { selected: true, score: 82 }, payments: [{ id: 'pay-b', stage: 'registration', amount_inr: 150, status: 'verified' }, { id: 'pay-b2', stage: 'shortlisted', amount_inr: 350, status: 'pending' }], reviews: [{ reviewer_id: 'demo', total_score: 82, notes: 'Clear mathematical model; strong feasibility.' }] },
-      { id: 'demo-c', name: 'Golden Ratio', college: 'West Demo University', registration_status: 'submitted', members: [{ full_name: 'G. Example', email: 'lead3@example.edu', is_team_lead: true }, { full_name: 'H. Example', email: 'member4@example.edu' }, { full_name: 'I. Example', email: 'member5@example.edu' }, { full_name: 'J. Example', email: 'member6@example.edu' }], submission: null, shortlist: null, payments: [{ id: 'pay-c', stage: 'registration', amount_inr: 150, status: 'pending' }], reviews: [] },
+      { id: 'demo-a', name: 'Theorem Keepers', college: 'QYRON Demo College', registration_status: 'under_review', members: [{ full_name: 'A. Example', email: 'lead@example.edu', is_team_lead: true }, { full_name: 'B. Example', email: 'member@example.edu' }], submission: { original_filename: 'proposal-a.pdf', size_bytes: 1834000 }, shortlist: null, payments: [{ id: 'pay-a', stage: 'registration', amount_inr: 200, status: 'submitted', payment_reference: 'DEMO-200-A' }], reviews: [] },
+      { id: 'demo-b', name: 'Vector Vanguard', college: 'North Demo Institute', registration_status: 'shortlisted', members: [{ full_name: 'C. Example', email: 'lead2@example.edu', is_team_lead: true }, { full_name: 'D. Example', email: 'member2@example.edu' }, { full_name: 'E. Example', email: 'member3@example.edu' }, { full_name: 'F. Example', email: 'member4@example.edu' }], submission: { original_filename: 'vector-vanguard.pptx', size_bytes: 2534000 }, shortlist: { selected: true, score: 82 }, payments: [{ id: 'pay-b', stage: 'registration', amount_inr: 200, status: 'verified' }, { id: 'pay-b2', stage: 'shortlisted', amount_inr: 350, status: 'pending' }], reviews: [{ reviewer_id: 'demo', total_score: 82, notes: 'Clear mathematical model; strong feasibility.' }] },
+      { id: 'demo-c', name: 'Golden Ratio', college: 'West Demo University', registration_status: 'submitted', members: [{ full_name: 'G. Example', email: 'lead3@example.edu', is_team_lead: true }, { full_name: 'H. Example', email: 'member4@example.edu' }, { full_name: 'I. Example', email: 'member5@example.edu' }, { full_name: 'J. Example', email: 'member6@example.edu' }], submission: null, shortlist: null, payments: [{ id: 'pay-c', stage: 'registration', amount_inr: 200, status: 'pending' }], reviews: [] },
     ]
   };
 }
@@ -295,16 +295,41 @@ function updateTelemetryClock() {
 setInterval(updateTelemetryClock, 1000);
 updateTelemetryClock();
 
-// ── Tactical Audio Synthesizer & HUD Sound Toggle ──
+// ── Tactical Audio Synthesizer & HUD Audio Player ──
 class TacticalAudioEngine {
   constructor() {
     this.enabled = false;
     this.ctx = null;
+    this.track = null;
   }
   init() {
     if (!this.ctx) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (AudioContext) this.ctx = new AudioContext();
+    }
+    if (!this.track) {
+      this.track = document.getElementById('hudAudioTrack') || new Audio('/assets/hud-audio.mp3');
+      this.track.loop = true;
+      this.track.volume = 0.5;
+    }
+  }
+  startTrack(onRejected) {
+    this.init();
+    if (!this.track) return;
+    try {
+      const p = this.track.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (typeof onRejected === 'function') onRejected();
+        });
+      }
+    } catch (_) {
+      if (typeof onRejected === 'function') onRejected();
+    }
+  }
+  stopTrack() {
+    if (this.track && !this.track.paused) {
+      this.track.pause();
     }
   }
   playBeep(freq = 880, duration = 0.05, type = 'sine') {
@@ -333,16 +358,26 @@ const tacticalAudio = new TacticalAudioEngine();
 
 const soundToggle = document.getElementById('termSoundToggle');
 if (soundToggle) {
-  soundToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    tacticalAudio.init();
-    tacticalAudio.enabled = !tacticalAudio.enabled;
-    soundToggle.classList.toggle('active', tacticalAudio.enabled);
+  const syncSoundUI = (isOn) => {
+    tacticalAudio.enabled = isOn;
+    soundToggle.classList.toggle('active', isOn);
+    soundToggle.setAttribute('aria-pressed', String(isOn));
     const textSpan = soundToggle.querySelector('.sound-state-text');
     if (textSpan) {
-      textSpan.innerHTML = tacticalAudio.enabled ? 'HUD AUDIO: <b>ON</b>' : 'HUD AUDIO: <b>OFF</b>';
+      textSpan.innerHTML = isOn ? 'HUD AUDIO: <b>ON</b>' : 'HUD AUDIO: <b>OFF</b>';
     }
-    if (tacticalAudio.enabled) tacticalAudio.playLock();
+  };
+
+  soundToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (tacticalAudio.enabled) {
+      tacticalAudio.stopTrack();
+      syncSoundUI(false);
+    } else {
+      syncSoundUI(true);
+      tacticalAudio.startTrack(() => syncSoundUI(false));
+      tacticalAudio.playLock();
+    }
   });
 
   document.querySelectorAll('.btn-terminator, .btn-cyber-outline, .track-card, .faq-trigger').forEach(el => {
@@ -434,45 +469,56 @@ const TIMELINE_PHASES = [
     countdownBadge: 'PPT DUE: 25 JAN 2027 // 23:59 IST',
   },
   {
-    key: 'phase-3-shortlist',
-    cutoff: new Date('2027-02-01T18:00:00+05:30').getTime(),
+    key: 'phase-3-workshop',
+    cutoff: new Date('2027-01-31T23:59:59+05:30').getTime(),
     timelineIndex: 2,
-    hudFull: 'PHASE 03 // JURY EVALUATION <b>ACTIVE</b> · TOP 20 ON 01 FEB',
-    hudShort: 'JURY REVIEW <b>ACTIVE</b>',
+    hudFull: 'PHASE 03 // FREE 6-DAY WORKSHOP <b>LIVE</b> · 26–31 JAN',
+    hudShort: 'WORKSHOP <b>26–31 JAN</b>',
     heroTagLabel: 'PHASE 03 STATUS',
+    heroTagValue: '6-DAY WORKSHOP LIVE',
+    countdownLabel: '6-DAY WORKSHOP ENDS IN',
+    countdownBadge: 'WORKSHOP: 26–31 JAN 2027 // FREE',
+  },
+  {
+    key: 'phase-4-shortlist',
+    cutoff: new Date('2027-02-01T18:00:00+05:30').getTime(),
+    timelineIndex: 3,
+    hudFull: 'PHASE 04 // JURY EVALUATION <b>ACTIVE</b> · TOP 20 ON 01 FEB',
+    hudShort: 'JURY REVIEW <b>ACTIVE</b>',
+    heroTagLabel: 'PHASE 04 STATUS',
     heroTagValue: 'JURY EVALUATION ACTIVE',
     countdownLabel: 'TOP 20 SHORTLIST ANNOUNCEMENT',
     countdownBadge: 'RESULTS: 01 FEB 2027 // 18:00 IST',
   },
   {
-    key: 'phase-4-confirm',
+    key: 'phase-5-confirm',
     cutoff: new Date('2027-02-07T23:59:59+05:30').getTime(),
-    timelineIndex: 3,
-    hudFull: 'PHASE 04 // FINAL CONFIRMATION <b>OPEN</b> · DUE 07 FEB',
+    timelineIndex: 4,
+    hudFull: 'PHASE 05 // FINAL CONFIRMATION <b>OPEN</b> · DUE 07 FEB',
     hudShort: 'CONFIRMATION <b>DUE 07 FEB</b>',
-    heroTagLabel: 'PHASE 04 STATUS',
+    heroTagLabel: 'PHASE 05 STATUS',
     heroTagValue: 'FINAL CONFIRMATION OPEN',
     countdownLabel: 'FINALIST CONFIRMATION DEADLINE',
     countdownBadge: 'DUE: 07 FEB 2027 // 23:59 IST',
   },
   {
-    key: 'phase-5-standby',
+    key: 'phase-6-standby',
     cutoff: new Date('2027-02-12T09:00:00+05:30').getTime(),
-    timelineIndex: 4,
-    hudFull: 'PHASE 05 // GRAND FINALE STANDBY · <b>12–13 FEB 2027</b>',
+    timelineIndex: 5,
+    hudFull: 'PHASE 06 // GRAND FINALE STANDBY · <b>12–13 FEB 2027</b>',
     hudShort: 'FINALE <b>12–13 FEB</b>',
-    heroTagLabel: 'PHASE 05 STATUS',
+    heroTagLabel: 'PHASE 06 STATUS',
     heroTagValue: 'FINALE STANDBY',
     countdownLabel: '24-HOUR GRAND FINALE COUNTDOWN',
     countdownBadge: 'STARTS: 12 FEB 2027 // 09:00 IST',
   },
   {
-    key: 'phase-5-live',
+    key: 'phase-6-live',
     cutoff: new Date('2027-02-13T18:00:00+05:30').getTime(),
-    timelineIndex: 4,
-    hudFull: 'PHASE 05 // 24-HR GRAND FINALE <b>LIVE</b> · CHENNAI',
+    timelineIndex: 5,
+    hudFull: 'PHASE 06 // 24-HR GRAND FINALE <b>LIVE</b> · CHENNAI',
     hudShort: 'FINALE <b>LIVE NOW</b>',
-    heroTagLabel: 'PHASE 05 STATUS',
+    heroTagLabel: 'PHASE 06 STATUS',
     heroTagValue: '24-HR FINALE LIVE',
     countdownLabel: '24-HR GRAND FINALE IN PROGRESS',
     countdownBadge: 'CONCLUDES: 13 FEB 2027 // 18:00 IST',
@@ -482,7 +528,7 @@ const TIMELINE_PHASES = [
 const CLOSED_PHASE = {
   key: 'concluded',
   cutoff: Infinity,
-  timelineIndex: 5,
+  timelineIndex: 6,
   hudFull: 'QYRON’27 // NATIONAL HACKATHON <b>CONCLUDED</b>',
   hudShort: 'EVENT <b>CONCLUDED</b>',
   heroTagLabel: 'EVENT STATUS',

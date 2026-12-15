@@ -7,25 +7,24 @@
     <meta name="description" content="QYRON’27 — Question Reality. Compute Infinity. A 24-Hour National Quantum Computing & Mathematical Innovation Hackathon organized by the Department of Mathematics, Patrician College of Arts and Science, Chennai." />
     <title>QYRON’27 — National Quantum Computing &amp; Mathematical Innovation Hackathon</title>
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-    <!-- Typography: Orbitron, Rajdhani, Space Mono, Inter -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261215a" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=20261215a" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=20261215a" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=20261215a" />
+    <!-- Typography: Lato, Playfair Display, Share Tech Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/variables.css?v=20261129" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:wght@500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/variables.css?v=20261215a" />
     <link rel="stylesheet" href="/css/base.css?v=20261129" />
     <link rel="stylesheet" href="/css/components.css?v=20261129i" />
-    <link rel="stylesheet" href="/css/site-sections.css?v=20261129i" />
+    <link rel="stylesheet" href="/css/site-sections.css?v=20261215c" />
     <link rel="stylesheet" href="/css/feature-components.css?v=20261129h" />
     <link rel="stylesheet" href="/css/portal-features.css" />
     <link rel="stylesheet" href="/css/animations.css" />
     <link rel="stylesheet" href="/portal.css" />
-    <link rel="stylesheet" href="/css/doom-theme.css?v=20261129c" />
-    <script src="/js/doom-cursor.js" defer></script>
-    <script src="/main.js?v=20261129g" defer></script>
+    <link rel="stylesheet" href="/css/doom-theme.css?v=20261215e" />
+    <script src="/main.js?v=20261215d" defer></script>
     <script src="/js/doom-eggs.js" defer></script>
   </head>
   <body>
@@ -59,7 +58,8 @@
           <span class="mono-tag hud-coord" id="hudLiveClock" style="color:var(--gold);">T-SYS: --:--:-- IST</span>
         </div>
         <div class="hud-telemetry-item hud-telemetry-right">
-          <button type="button" class="audio-toggle" id="termSoundToggle" title="Toggle HUD Sound Effects">
+          <audio id="hudAudioTrack" src="/assets/hud-audio.mp3" preload="metadata" loop></audio>
+          <button type="button" class="audio-toggle" id="termSoundToggle" aria-pressed="false" title="Toggle HUD Audio">
             <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="sound-state-text">HUD AUDIO: <b>OFF</b></span>
           </button>
@@ -74,9 +74,9 @@
         <div class="nav-zone-left">
           <a class="term-logo-wrapper" href="#home" aria-label="QYRON home">
             <div class="term-emblem">
-              <img src="assets/patrician-college-logo.jpg" alt="Patrician College of Arts and Science" class="emblem-college">
+              <img src="assets/patrician-college-logo.jpg?v=20261215a" alt="Patrician College of Arts and Science" class="emblem-college">
               <img src="assets/department-ramanujan-logo.png" alt="Department of Mathematics - Ramanujan Association" class="emblem-dept">
-              <img src="assets/qyron-logo-doomsday.png" alt="QYRON 27 Emblem" class="emblem-qyron">
+              <img src="assets/qyron-logo-doomsday.png?v=20261215a" alt="QYRON 27 Emblem" class="emblem-qyron">
             </div>
             <div class="term-brand-text">
               <div class="term-brand-name">QYRON<span>'27</span></div>
@@ -124,7 +124,7 @@
         <div class="container">
           <!-- INSTITUTIONAL CO-HOSTING ACCREDITATION BADGE -->
           <div class="inst-partner-strip">
-            <img src="assets/patrician-college-logo.jpg" alt="Patrician College of Arts and Science" class="inst-logo-patrician">
+            <img src="assets/patrician-college-logo.jpg?v=20261215a" alt="Patrician College of Arts and Science" class="inst-logo-patrician">
             <div class="inst-details">
               <strong>PATRICIAN COLLEGE OF ARTS AND SCIENCE</strong>
               <span>DEPARTMENT OF MATHEMATICS</span>
@@ -149,7 +149,7 @@
               <div class="hero-motto">— QUESTION REALITY. COMPUTE INFINITY. —</div>
 
               <p class="hero-lede">
-                Organized by the <strong>Department of Mathematics, Patrician College of Arts and Science, Chennai</strong>. A premier 24-hour national hackathon bringing together college students to explore mathematics and quantum computing. Teams work on quantum circuits, cryptography, error correction, and mathematical modeling.
+                Organized by the <strong>Department of Mathematics, Patrician College of Arts and Science, Chennai</strong>. A premier 24-hour national hackathon bringing together college students to explore mathematics and quantum computing. All Round 1 registered participants receive a <strong>free 6-day workshop (Jan 26–31, 2027)</strong>.
               </p>
 
               <div class="hero-actions">
@@ -186,6 +186,10 @@
                     <small>ROUND 1 PPT SUBMISSION</small>
                     <strong>25 JAN 2027 · 23:59 IST</strong>
                   </div>
+                  <div class="countdown-milestone countdown-milestone-workshop">
+                    <small>FREE 6-DAY WORKSHOP · ALL ROUND 1 REGISTRANTS</small>
+                    <strong>26–31 JAN 2027</strong>
+                  </div>
                 </div>
               </div>
             </div>
@@ -199,7 +203,7 @@
                 <div class="singularity">
                   <!-- Official Q Logo Core -->
                   <div class="singularity-core doomsday-logo-core" id="qCore" data-egg="QYRON'27: The future rises from mathematical rigor. Click to cycle quantum states.">
-                    <img src="assets/qyron-logo-doomsday.png" alt="QYRON'27 Official Emblem" class="hero-doomsday-logo-img">
+                    <img src="assets/qyron-logo-doomsday.png?v=20261215a" alt="QYRON'27 Official Emblem" class="hero-doomsday-logo-img">
                   </div>
                   <div class="ring ring-a"></div>
                   <div class="ring ring-b"></div>
@@ -240,8 +244,8 @@
             <div class="stat-item">
               <div class="hud-corner hud-corner-tl"></div>
               <div class="hud-corner hud-corner-br"></div>
-              <div class="stat-val" data-egg="4 Specialized Tracks: Superposition, Cryptography, Error Correction, and Mathematical Computing">4</div>
-              <div class="stat-desc">SPECIALIZED HACKATHON TRACKS</div>
+              <div class="stat-val" data-egg="6 Problem Statements: Quantum Cryptography, Quantum AI & Machine Learning, Quantum Optimization, Quantum Simulation, Q-ALLOCATE, and Open Innovation">6</div>
+              <div class="stat-desc">HACKATHON PROBLEM STATEMENTS</div>
             </div>
           </div>
         </div>
@@ -266,15 +270,17 @@
             <div class="mission-panel-layout">
               <div class="mission-symbol" data-egg="|Ψ⟩ = α|Math⟩ + β|Quantum⟩. Coherence guaranteed by mathematical rigor.">|Ψ⟩</div>
               <div>
-                <h3>FOUR TRACKS. TWO ROUNDS. ONE GRAND STAGE.</h3>
+                <h3>SIX STATEMENTS. TWO ROUNDS. ONE GRAND STAGE.</h3>
                 <p>
-                  <strong style="color:var(--doom-green);">Question Reality. Compute Infinity.</strong> Transform mathematical principles into working quantum algorithms. Teams choose one of four tracks, submit an initial presentation proposal, and compete for a spot among the top 20 teams invited to the 24-hour on-campus finale:
+                  <strong style="color:var(--doom-green);">Question Reality. Compute Infinity.</strong> Transform mathematical principles into working quantum algorithms. Teams choose one of six problem statements, unlock a free 6-day workshop (Jan 26–31, 2027) upon Round 1 registration, submit an initial presentation proposal, and compete for the top 20 spots at the 24-hour on-campus finale:
                 </p>
                 <div class="mission-meta">
-                  <span class="term-badge">TRACK 01: QUANTUM SUPERPOSITION &amp; CIRCUIT MODELING</span>
-                  <span class="term-badge">TRACK 02: QUANTUM ALGORITHMS, CRYPTOGRAPHY &amp; SECURITY</span>
-                  <span class="term-badge">TRACK 03: QUANTUM ERROR CORRECTION &amp; OPTIMIZATION</span>
-                  <span class="term-badge term-badge-gold">TRACK 04: OPEN MATHEMATICAL MODELING &amp; COMPUTING</span>
+                  <span class="term-badge">01: QUANTUM CRYPTOGRAPHY</span>
+                  <span class="term-badge">02: QUANTUM AI &amp; MACHINE LEARNING</span>
+                  <span class="term-badge">03: QUANTUM OPTIMIZATION</span>
+                  <span class="term-badge">04: QUANTUM SIMULATION</span>
+                  <span class="term-badge">05: Q-ALLOCATE</span>
+                  <span class="term-badge term-badge-gold">06: OPEN INNOVATION</span>
                 </div>
               </div>
             </div>
@@ -282,163 +288,237 @@
         </div>
       </section>
 
-      <!-- ═══════ 02 — OPERATIONAL TRACKS & PROBLEM TOPICS ═══════ -->
+      <!-- ═══════ 02 — HACKATHON PROBLEM STATEMENTS ═══════ -->
       <section class="section content-section tracks-section" id="tracks">
         <div class="container">
           <div class="section-header">
-            <span class="section-eyebrow">// 02 — CHALLENGE TRACKS</span>
-            <h2 class="section-title">FOUR HACKATHON<br /><span>CHALLENGE TRACKS.</span></h2>
+            <span class="section-eyebrow">// 02 — PROBLEM STATEMENTS</span>
+            <h2 class="section-title">SIX HACKATHON<br /><span>PROBLEM STATEMENTS.</span></h2>
             <p class="section-desc">
-              Select one track for your Round 1 proposal presentation. Each track offers problem statements covering quantum simulation, cryptographic security, error correction, and mathematical modeling.
+              Select one problem statement for your Round 1 proposal presentation—spanning Quantum Cryptography, Quantum AI &amp; Machine Learning, Quantum Optimization, Quantum Simulation, Q-ALLOCATE, or Open Innovation.
             </p>
           </div>
 
           <div class="tracks-grid">
-            <!-- Track 01 -->
+            <!-- Statement 01 -->
             <article class="track-card hud-panel">
               <div class="hud-corner hud-corner-tl"></div>
               <div class="hud-corner hud-corner-br"></div>
               <div class="track-card-header">
-                <span class="track-badge"><span class="pulse-led"></span>TRACK 01 // QUANTUM GATES</span>
-                <span class="track-card-icon">⚛</span>
+                <span class="track-badge"><span class="pulse-led"></span>STATEMENT 01 // CRYPTOGRAPHY</span>
+                <span class="track-card-icon">⛨</span>
               </div>
-              <h3 class="track-title">Quantum Superposition &amp; Circuit Modeling</h3>
+              <h3 class="track-title">Quantum Cryptography</h3>
               <p class="track-desc">
-                Investigate state preparation, unitary operators, and quantum simulation of dynamical systems. Teams design efficient circuit topologies, minimize gate depth, and harness variational quantum algorithms.
+                Quantum encryption, secure communication and quantum key distribution.
               </p>
               <div class="track-subtopics-title">CORE PROBLEM TOPICS &amp; CHALLENGES</div>
               <ul class="track-subtopics-list">
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Hamiltonian State Evolution:</strong> Synthesize quantum circuits simulating time-dependent Schrödinger evolution under non-unitary environmental perturbations.</span>
+                  <span><strong>Quantum Key Distribution (QKD):</strong> Simulate BB84 or E91 key exchange protocols with eavesdropper detection across noisy quantum channels.</span>
                 </li>
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Variational Circuit Optimization:</strong> Construct shallow-depth ansatz circuits for VQE molecular energy estimation with minimal CNOT gate overhead.</span>
+                  <span><strong>Post-Quantum Encryption:</strong> Benchmark quantum-resistant cryptographic schemes (lattice-based KEM / signatures) against Shor’s and Grover’s threats.</span>
                 </li>
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Multi-Qubit Entanglement Distillation:</strong> Formulate state tomography and purification protocols for GHZ / Bell states across noisy quantum channels.</span>
+                  <span><strong>Secure Quantum Communication:</strong> Design error reconciliation, privacy amplification, and authenticated message transmission workflows.</span>
                 </li>
               </ul>
               <div class="track-toolkits">
                 <span class="track-toolkits-label">TOOLKITS:</span>
                 <span class="track-tool-pill">Qiskit</span>
+                <span class="track-tool-pill">liboqs</span>
+                <span class="track-tool-pill">OpenSSL PQC</span>
+                <span class="track-tool-pill">SymPy</span>
+                <span class="track-tool-pill">SageMath</span>
+              </div>
+            </article>
+
+            <!-- Statement 02 -->
+            <article class="track-card hud-panel">
+              <div class="hud-corner hud-corner-tl"></div>
+              <div class="hud-corner hud-corner-br"></div>
+              <div class="track-card-header">
+                <span class="track-badge"><span class="pulse-led"></span>STATEMENT 02 // QUANTUM AI &amp; ML</span>
+                <span class="track-card-icon">◈</span>
+              </div>
+              <h3 class="track-title">Quantum AI &amp; Machine Learning</h3>
+              <p class="track-desc">
+                Quantum-inspired ML models and quantum classification.
+              </p>
+              <div class="track-subtopics-title">CORE PROBLEM TOPICS &amp; CHALLENGES</div>
+              <ul class="track-subtopics-list">
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Quantum Classification Circuits:</strong> Build Variational Quantum Classifiers (VQC) and Quantum Support Vector Machines (QSVM) with fidelity feature maps.</span>
+                </li>
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Quantum-Inspired ML Models:</strong> Design tensor-network architectures or hybrid quantum-classical neural pipelines for structured datasets.</span>
+                </li>
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Trainability &amp; Encoding:</strong> Evaluate data encoding efficiency, ansatz expressibility, and gradient stability across multi-qubit training loops.</span>
+                </li>
+              </ul>
+              <div class="track-toolkits">
+                <span class="track-toolkits-label">TOOLKITS:</span>
                 <span class="track-tool-pill">PennyLane</span>
+                <span class="track-tool-pill">Qiskit ML</span>
+                <span class="track-tool-pill">TensorFlow Quantum</span>
+                <span class="track-tool-pill">PyTorch</span>
+                <span class="track-tool-pill">Scikit-learn</span>
+              </div>
+            </article>
+
+            <!-- Statement 03 -->
+            <article class="track-card hud-panel">
+              <div class="hud-corner hud-corner-tl"></div>
+              <div class="hud-corner hud-corner-br"></div>
+              <div class="track-card-header">
+                <span class="track-badge"><span class="pulse-led"></span>STATEMENT 03 // OPTIMIZATION</span>
+                <span class="track-card-icon">⨁</span>
+              </div>
+              <h3 class="track-title">Quantum Optimization</h3>
+              <p class="track-desc">
+                Scheduling, route optimization and resource allocation.
+              </p>
+              <div class="track-subtopics-title">CORE PROBLEM TOPICS &amp; CHALLENGES</div>
+              <ul class="track-subtopics-list">
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Route &amp; Graph Optimization:</strong> Formulate Vehicle Routing (VRP), TSP, and network dispatch problems as QUBO / Ising Hamiltonians.</span>
+                </li>
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>QAOA &amp; Variational Solvers:</strong> Implement Quantum Approximate Optimization Algorithm (QAOA) pipelines balancing solution quality against circuit depth.</span>
+                </li>
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Constrained Resource Allocation:</strong> Encode scheduling windows, capacity bounds, and priority penalties mathematically into low-energy eigenstates.</span>
+                </li>
+              </ul>
+              <div class="track-toolkits">
+                <span class="track-toolkits-label">TOOLKITS:</span>
+                <span class="track-tool-pill">Qiskit Optimization</span>
+                <span class="track-tool-pill">D-Wave Ocean SDK</span>
                 <span class="track-tool-pill">Google Cirq</span>
+                <span class="track-tool-pill">SciPy</span>
+                <span class="track-tool-pill">NetworkX</span>
+              </div>
+            </article>
+
+            <!-- Statement 04 -->
+            <article class="track-card hud-panel">
+              <div class="hud-corner hud-corner-tl"></div>
+              <div class="hud-corner hud-corner-br"></div>
+              <div class="track-card-header">
+                <span class="track-badge"><span class="pulse-led"></span>STATEMENT 04 // SIMULATION</span>
+                <span class="track-card-icon">⚛</span>
+              </div>
+              <h3 class="track-title">Quantum Simulation</h3>
+              <p class="track-desc">
+                Molecular modelling, material science and physics simulations.
+              </p>
+              <div class="track-subtopics-title">CORE PROBLEM TOPICS &amp; CHALLENGES</div>
+              <ul class="track-subtopics-list">
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Molecular Energy Modeling:</strong> Map electronic Hamiltonians via Jordan-Wigner or Bravyi-Kitaev transforms to estimate ground states with VQE.</span>
+                </li>
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Material Science Spin Lattices:</strong> Simulate Hubbard, Heisenberg, and Ising models to investigate phase behavior and material properties.</span>
+                </li>
+                <li>
+                  <span class="bullet">▶</span>
+                  <span><strong>Quantum Physics Dynamics:</strong> Synthesize Trotter-Suzuki time-evolution circuits to track unitary state dynamics and observable expectations.</span>
+                </li>
+              </ul>
+              <div class="track-toolkits">
+                <span class="track-toolkits-label">TOOLKITS:</span>
+                <span class="track-tool-pill">Qiskit Nature</span>
+                <span class="track-tool-pill">PySCF</span>
                 <span class="track-tool-pill">QuTiP</span>
+                <span class="track-tool-pill">PennyLane</span>
                 <span class="track-tool-pill">NumPy / SciPy</span>
               </div>
             </article>
 
-            <!-- Track 02 -->
+            <!-- Statement 05 -->
             <article class="track-card hud-panel">
               <div class="hud-corner hud-corner-tl"></div>
               <div class="hud-corner hud-corner-br"></div>
               <div class="track-card-header">
-                <span class="track-badge"><span class="pulse-led"></span>TRACK 02 // CIPHERS &amp; DEFENSE</span>
-                <span class="track-card-icon">⛨</span>
+                <span class="track-badge"><span class="pulse-led"></span>STATEMENT 05 // Q-ALLOCATE</span>
+                <span class="track-card-icon">▦</span>
               </div>
-              <h3 class="track-title">Quantum Algorithms, Cryptography &amp; Security</h3>
+              <h3 class="track-title">Q-ALLOCATE</h3>
               <p class="track-desc">
-                Construct cryptographic shields against quantum cryptanalysis and simulate next-generation quantum communication networks, key distribution, and quantum zero-knowledge proofs.
+                Intelligent Resource &amp; Timetable Optimization.
               </p>
               <div class="track-subtopics-title">CORE PROBLEM TOPICS &amp; CHALLENGES</div>
               <ul class="track-subtopics-list">
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Post-Quantum Lattice Cryptography:</strong> Implement and benchmark ML-KEM (Kyber) and ML-DSA (Dilithium) against quantum Shor's and Grover's search algorithms.</span>
+                  <span><strong>Conflict-Free Timetabling:</strong> Build multi-constraint scheduling matrices covering classrooms, labs, faculty availability, and credit hours without clashes.</span>
                 </li>
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>QKD Protocols Under Dephasing Attacks:</strong> Simulate BB84 / E91 key exchange across fiber-optic repeaters with real-time intercept-resend attack detection.</span>
+                  <span><strong>QUBO / Hybrid Allocation Solvers:</strong> Compare quantum annealing or QAOA-assisted solvers against classical integer programming heuristics on real schedules.</span>
                 </li>
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Quantum Zero-Knowledge Arguments:</strong> Design non-interactive zero-knowledge proofs (ZK-SNARKs / STARKs) resilient to quantum polynomial-time adversaries.</span>
+                  <span><strong>Adaptive Resource Reallocation:</strong> Handle last-minute room swaps, faculty substitutions, and workload balancing cleanly through constraint weights.</span>
                 </li>
               </ul>
               <div class="track-toolkits">
                 <span class="track-toolkits-label">TOOLKITS:</span>
-                <span class="track-tool-pill">liboqs</span>
-                <span class="track-tool-pill">OpenSSL 3.0 PQC</span>
-                <span class="track-tool-pill">SymPy</span>
-                <span class="track-tool-pill">SageMath</span>
-                <span class="track-tool-pill">Python Cryptography</span>
-              </div>
-            </article>
-
-            <!-- Track 03 -->
-            <article class="track-card hud-panel">
-              <div class="hud-corner hud-corner-tl"></div>
-              <div class="hud-corner hud-corner-br"></div>
-              <div class="track-card-header">
-                <span class="track-badge"><span class="pulse-led"></span>TRACK 03 // ERROR CODES &amp; OPT</span>
-                <span class="track-card-icon">⨁</span>
-              </div>
-              <h3 class="track-title">Quantum Error Correction &amp; Optimization</h3>
-              <p class="track-desc">
-                Tackle decoherence and noise in NISQ devices. Develop topological surface codes, syndrome measurement decoders, and combinatorial optimization algorithms like QAOA.
-              </p>
-              <div class="track-subtopics-title">CORE PROBLEM TOPICS &amp; CHALLENGES</div>
-              <ul class="track-subtopics-list">
-                <li>
-                  <span class="bullet">▶</span>
-                  <span><strong>Surface Code Syndrome Decoding:</strong> Implement Minimum Weight Perfect Matching (MWPM) or Union-Find decoders on rotated surface codes under high measurement error.</span>
-                </li>
-                <li>
-                  <span class="bullet">▶</span>
-                  <span><strong>QAOA for Critical Resource Grids:</strong> Formulate QUBO / Ising models to solve NP-hard routing, emergency microgrid balancing, and supply-chain logistics.</span>
-                </li>
-                <li>
-                  <span class="bullet">▶</span>
-                  <span><strong>Dynamical Decoupling &amp; ZNE:</strong> Construct Zero-Noise Extrapolation and pulse sequences to mitigate thermal relaxation and dephasing on noisy backend emulators.</span>
-                </li>
-              </ul>
-              <div class="track-toolkits">
-                <span class="track-toolkits-label">TOOLKITS:</span>
-                <span class="track-tool-pill">Stim</span>
-                <span class="track-tool-pill">PyMatching</span>
-                <span class="track-tool-pill">Qiskit Aer</span>
-                <span class="track-tool-pill">Mitiq</span>
                 <span class="track-tool-pill">D-Wave Ocean SDK</span>
+                <span class="track-tool-pill">Qiskit Optimization</span>
+                <span class="track-tool-pill">OR-Tools</span>
+                <span class="track-tool-pill">PuLP / SciPy</span>
+                <span class="track-tool-pill">NetworkX</span>
               </div>
             </article>
 
-            <!-- Track 04 -->
-            <article class="track-card hud-panel">
+            <!-- Statement 06 -->
+            <article class="track-card track-card-open hud-panel">
               <div class="hud-corner hud-corner-tl"></div>
               <div class="hud-corner hud-corner-br"></div>
               <div class="track-card-header">
-                <span class="track-badge"><span class="pulse-led"></span>TRACK 04 // COMPLEX SYSTEMS</span>
+                <span class="track-badge track-badge-gold"><span class="pulse-led"></span>STATEMENT 06 // OPEN INNOVATION</span>
                 <span class="track-card-icon">∑</span>
               </div>
-              <h3 class="track-title">Open Mathematical Modeling &amp; Computing</h3>
+              <h3 class="track-title">Open Innovation</h3>
               <p class="track-desc">
-                Apply pure and applied mathematics to solve complex real-world challenges. Explore topological data analysis, spectral graph theory, and nonlinear differential modeling.
+                Propose your own original quantum computing or mathematical modeling problem statement and build a functional solution or simulation.
               </p>
               <div class="track-subtopics-title">CORE PROBLEM TOPICS &amp; CHALLENGES</div>
               <ul class="track-subtopics-list">
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Topological Data Analysis (TDA):</strong> Apply persistent homology, Betti curves, and simplicial complexes to detect structural patterns in high-dimensional datasets.</span>
+                  <span><strong>Original Mathematical Formulation:</strong> Define an impactful real-world challenge backed by clear mathematical modeling, proofs, or complexity bounds.</span>
                 </li>
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Spectral Graph Resilience:</strong> Model algebraic connectivity and graph theory to design robust communication networks resilient to node failures.</span>
+                  <span><strong>Quantum or Applied Prototype:</strong> Implement a working quantum circuit, error-mitigation technique, topological analyzer, or numerical simulator.</span>
                 </li>
                 <li>
                   <span class="bullet">▶</span>
-                  <span><strong>Nonlinear Reaction-Diffusion Dynamics:</strong> Simulate complex physical and biological wave fronts using finite difference numerical solvers.</span>
+                  <span><strong>Empirical Benchmarks &amp; Impact:</strong> Validate performance against classical baselines and demonstrate practical scalability for your chosen domain.</span>
                 </li>
               </ul>
               <div class="track-toolkits">
                 <span class="track-toolkits-label">TOOLKITS:</span>
-                <span class="track-tool-pill">GUDHI / Ripser</span>
-                <span class="track-tool-pill">NetworkX</span>
-                <span class="track-tool-pill">SciPy / NumPy</span>
-                <span class="track-tool-pill">Julia DifferentialEquations</span>
-                <span class="track-tool-pill">SymPy</span>
+                <span class="track-tool-pill">Qiskit</span>
+                <span class="track-tool-pill">Google Cirq</span>
+                <span class="track-tool-pill">PennyLane</span>
+                <span class="track-tool-pill">SymPy / SageMath</span>
+                <span class="track-tool-pill">SciPy / Julia</span>
               </div>
             </article>
           </div>
@@ -481,7 +561,7 @@
               <span class="rules-card-index">B / TECHNICAL SCOPE</span>
               <h3>WHAT TO BUILD &amp; TOOLS</h3>
               <ul>
-                <li>Round 1: Submit a theoretical and algorithmic proposal presentation in one of the 4 tracks.</li>
+                <li>Round 1: Submit a theoretical and algorithmic proposal presentation under one of the 6 problem statements.</li>
                 <li>Round 2: Shortlisted teams will build and simulate their projects during a 24-hour on-campus hackathon.</li>
                 <li>Permitted Simulators: Qiskit Aer, Google Cirq, PennyLane, Stim, PyMatching, QuTiP, Julia Yao.</li>
                 <li>Highlight how mathematical formulation directly supports your solution design and performance.</li>
@@ -595,8 +675,8 @@
               <div class="protocol-number">01 <span>APPLICATION</span></div>
               <div class="protocol-art art-team"><span>∴</span><i></i><i></i><i></i><i></i></div>
               <h3>REGISTER YOUR TEAM</h3>
-              <p>Register your complete team of 2–4 members online. Complete the initial team entry fee and prepare your presentation.</p>
-              <div class="protocol-foot">TEAM REGISTRATION <b>₹150 / TEAM</b></div>
+              <p>Register your complete team of 2–4 members online. Complete the initial ₹200 entry fee to unlock a free 6-day workshop (Jan 26–31, 2027) and Round 1 submission.</p>
+              <div class="protocol-foot">TEAM REGISTRATION <b>₹200 / TEAM · +WORKSHOP</b></div>
             </article>
 
             <div class="protocol-connector">··············· <span>›</span></div>
@@ -609,7 +689,7 @@
               <div class="protocol-number">02 <span>SELECTION</span></div>
               <div class="protocol-art art-select"><span>20</span><i class="target t1"></i><i class="target t2"></i></div>
               <h3>EVALUATION &amp; SHORTLIST</h3>
-              <p>Submit your 6-section presentation slides by the deadline. The judging panel will evaluate all proposals and shortlist the top 20 teams.</p>
+              <p>Submit your 6-section presentation slides by Jan 25 and join the complimentary 6-day workshop (Jan 26–31, 2027) while the jury evaluates and shortlists the top 20 teams.</p>
               <div class="protocol-foot">SHORTLISTED TEAMS <b>20 MAX</b></div>
             </article>
 
@@ -645,7 +725,7 @@
               <div class="timeline-info">
                 <div class="timeline-date-badge">20 JANUARY 2027</div>
                 <h4 class="timeline-stage-title">Phase 01 // Registration Closes</h4>
-                <p>Complete team registrations and submit your ₹150 payment reference by 11:59 PM IST.</p>
+                <p>Complete team registrations and submit your ₹200 payment reference by 11:59 PM IST.</p>
               </div>
             </article>
             <article class="timeline-stage">
@@ -659,8 +739,16 @@
             <article class="timeline-stage">
               <div class="timeline-node"><span class="pulse-led"></span></div>
               <div class="timeline-info">
+                <div class="timeline-date-badge" style="color:var(--doom-green);">26—31 JANUARY 2027</div>
+                <h4 class="timeline-stage-title">Phase 03 // Free 6-Day Workshop (All Round 1 Registrants)</h4>
+                <p>Complimentary 6-day hands-on workshop for every participant registered for Round 1—covering quantum computing tools, mathematical modeling, and solution building.</p>
+              </div>
+            </article>
+            <article class="timeline-stage">
+              <div class="timeline-node"><span class="pulse-led"></span></div>
+              <div class="timeline-info">
                 <div class="timeline-date-badge">01 FEBRUARY 2027</div>
-                <h4 class="timeline-stage-title">Phase 03 // Top 20 Finalists Announced</h4>
+                <h4 class="timeline-stage-title">Phase 04 // Top 20 Finalists Announced</h4>
                 <p>Shortlisted teams announced by the Department of Mathematics Organizing Committee. Check the participant portal from 6:00 PM IST.</p>
               </div>
             </article>
@@ -668,7 +756,7 @@
               <div class="timeline-node"><span class="pulse-led"></span></div>
               <div class="timeline-info">
                 <div class="timeline-date-badge">07 FEBRUARY 2027</div>
-                <h4 class="timeline-stage-title">Phase 04 // Final Round Confirmation Due</h4>
+                <h4 class="timeline-stage-title">Phase 05 // Final Round Confirmation Due</h4>
                 <p>Shortlisted teams confirm participation and complete the ₹350 per member fee by this date.</p>
               </div>
             </article>
@@ -676,7 +764,7 @@
               <div class="timeline-node"><span class="pulse-led"></span></div>
               <div class="timeline-info">
                 <div class="timeline-date-badge" style="color:var(--doom-green);">12—13 FEBRUARY 2027</div>
-                <h4 class="timeline-stage-title">Phase 05 // 24-Hour Grand Finale</h4>
+                <h4 class="timeline-stage-title">Phase 06 // 24-Hour Grand Finale</h4>
                 <p>24 hours of continuous innovation. Twenty shortlisted teams live at Patrician College of Arts and Science, Chennai.</p>
               </div>
             </article>
@@ -698,10 +786,11 @@
               <div class="hud-corner hud-corner-tl"></div>
               <div class="hud-corner hud-corner-br"></div>
               <div class="term-badge" style="margin-bottom:16px;">ROUND 01 // REGISTRATION</div>
-              <div class="fee-price"><sup>₹</sup>150 <small>/ TEAM</small></div>
+              <div class="fee-price"><sup>₹</sup>200 <small>/ TEAM</small></div>
               <p class="fee-desc">One registration fee for the entire team, paid during registration.</p>
               <ul>
                 <li><span>✓</span> Full team registration (2–4 members)</li>
+                <li><span>✓</span> <strong style="color:var(--doom-green);">Free 6-day workshop (Jan 26–31, 2027) for all members</strong></li>
                 <li><span>✓</span> Proposal presentation review by the judging panel</li>
                 <li><span>✓</span> Eligibility for the top 20 on-campus finale</li>
                 <li class="muted"><span>—</span> On-campus hackathon access (Round 2 only)</li>
@@ -732,7 +821,7 @@
             <div class="hud-corner hud-corner-tl"></div>
             <div class="hud-corner hud-corner-br"></div>
             <p class="fee-note">
-              <span>ⓘ</span> <strong>PLEASE NOTE:</strong> The Round 1 registration fee (₹150 per team) registers your team for evaluation and does not guarantee selection for the finale. Payment status can be tracked anytime in your participant portal.
+              <span>ⓘ</span> <strong>PLEASE NOTE:</strong> The Round 1 registration fee (₹200 per team) covers jury evaluation and includes a <strong>free 6-day workshop (January 26–31, 2027)</strong> for all registered Round 1 participants, though it does not guarantee finale shortlisting. Payment status can be tracked anytime in your participant portal.
             </p>
           </div>
         </div>
@@ -743,7 +832,7 @@
         <div class="container">
           <div class="section-header" style="text-align:center; margin:0 auto 40px; max-width:820px;">
             <div class="org-inst-logos-center">
-              <img src="assets/patrician-college-logo.jpg" alt="Patrician College Logo" class="org-inst-logo" title="Patrician College of Arts and Science">
+              <img src="assets/patrician-college-logo.jpg?v=20261215a" alt="Patrician College Logo" class="org-inst-logo" title="Patrician College of Arts and Science">
               <span class="org-inst-divider">&times;</span>
               <img src="assets/department-ramanujan-logo.png" alt="Department of Mathematics - Ramanujan Association Logo" class="org-inst-logo" title="Department of Mathematics - Ramanujan Association">
             </div>
@@ -886,15 +975,19 @@
             </div>
             <div class="faq-item">
               <button type="button" class="faq-trigger"><span>Can beginners in quantum computing participate if they have a math or CS background?</span><span class="faq-icon">+</span></button>
-              <div class="faq-content"><p><strong>Yes, absolutely.</strong> Strong foundations in linear algebra, probability, abstract algebra, graph theory, or algorithm design form the core of quantum mechanics. Track 4 is dedicated to mathematical computing, and beginner-friendly quantum simulators (Qiskit tutorials) make getting started approachable.</p></div>
+              <div class="faq-content"><p><strong>Yes, absolutely.</strong> Strong foundations in linear algebra, probability, abstract algebra, graph theory, or algorithm design form the core of quantum mechanics. Our Open Innovation statement welcomes mathematical modeling projects, and beginner-friendly quantum simulators (Qiskit tutorials) make getting started approachable.</p></div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-trigger"><span>What do we submit for Round 1?</span><span class="faq-icon">+</span></button>
               <div class="faq-content"><p>Submit your team's project proposal as a PPT, PPTX, or PDF document (max 10 MB) adhering to the official 6-section template. The submission deadline is <strong>January 25, 2027 at 11:59 PM IST</strong> via your Participant Portal.</p></div>
             </div>
             <div class="faq-item">
+              <button type="button" class="faq-trigger"><span>Is the 6-day workshop free for Round 1 registered participants?</span><span class="faq-icon">+</span></button>
+              <div class="faq-content"><p><strong>Yes, completely free.</strong> All participants from teams registered for Round 1 receive complimentary access to our <strong>6-day workshop running from January 26 to January 31, 2027</strong>, covering hands-on quantum computing tools, mathematical modeling, and hackathon preparation.</p></div>
+            </div>
+            <div class="faq-item">
               <button type="button" class="faq-trigger"><span>How does the two-tier payment structure work?</span><span class="faq-icon">+</span></button>
-              <div class="faq-content"><p><strong>Stage 1 (Application):</strong> Pay ₹150 flat per team during registration to cover jury review and proposal evaluation. <strong>Stage 2 (Final Round):</strong> Only if your team is shortlisted among the top 20 on February 1, each team member pays ₹350 by February 7, 2027 to cover the 24-hour on-campus event access, food, and facilities.</p></div>
+              <div class="faq-content"><p><strong>Stage 1 (Application):</strong> Pay ₹200 flat per team during registration to cover jury review and proposal evaluation. <strong>Stage 2 (Final Round):</strong> Only if your team is shortlisted among the top 20 on February 1, each team member pays ₹350 by February 7, 2027 to cover the 24-hour on-campus event access, food, and facilities.</p></div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-trigger"><span>What facilities are provided during the 24-hour on-campus finale?</span><span class="faq-icon">+</span></button>
@@ -934,7 +1027,7 @@
         <div class="footer-grid">
           <div>
             <div class="footer-brand-header">
-              <img src="assets/qyron-logo-doomsday.png" alt="QYRON 27 Emblem" style="width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 0 8px var(--doom-green));">
+              <img src="assets/qyron-logo-doomsday.png?v=20261215a" alt="QYRON 27 Emblem" style="width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 0 8px var(--doom-green));">
               <div>
                 <div class="term-brand-name">QYRON<span>'27</span></div>
                 <p class="footer-tagline">QUESTION REALITY. COMPUTE INFINITY.</p>
@@ -946,7 +1039,7 @@
             <h5>Direct Commands</h5>
             <ul class="footer-links">
               <li><a href="#mission">The Mission</a></li>
-              <li><a href="#tracks">Operational Tracks</a></li>
+              <li><a href="#tracks">Problem Statements</a></li>
               <li><a href="#rules">Rules &amp; Rubric</a></li>
               <li><a href="#team">Organizing Directorate</a></li>
               <li><a href="/register">Register Team ↗</a></li>
@@ -959,7 +1052,7 @@
           <div>
             <h5>Organized By</h5>
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-              <img src="assets/patrician-college-logo.jpg" alt="Patrician College" style="width:40px; height:40px; object-fit:contain; mix-blend-mode:lighten;">
+              <img src="assets/patrician-college-logo.jpg?v=20261215a" alt="Patrician College" style="width:40px; height:40px; object-fit:contain; mix-blend-mode:lighten;">
               <img src="assets/department-ramanujan-logo.png" alt="Dept of Maths - Ramanujan Association" style="width:34px; height:34px;">
             </div>
             <p class="footer-org">

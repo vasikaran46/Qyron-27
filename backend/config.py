@@ -36,10 +36,10 @@ class Settings:
     google_service_account_file = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE", "").strip()
 
     # UPI QR Payment Settings
-    upi_id = os.getenv("UPI_ID", "karanvasi80@okhdfcbank").strip()
-    upi_payee_name = os.getenv("UPI_PAYEE_NAME", "Vasikaran A").strip()
-    upi_amount = int(os.getenv("UPI_AMOUNT", "150"))
-    upi_qr_image = os.getenv("UPI_QR_IMAGE", "/assets/upi-qr-scanner.jpg").strip()
+    upi_id = os.getenv("UPI_ID", "89758901@ubin").strip()
+    upi_payee_name = os.getenv("UPI_PAYEE_NAME", "PCAS MATHEMATICS DEPART").strip()
+    upi_amount = int(os.getenv("UPI_AMOUNT", "200"))
+    upi_qr_image = os.getenv("UPI_QR_IMAGE", "/assets/qr_code_maths.png").strip()
 
     @property
     def has_smtp(self) -> bool:

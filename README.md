@@ -24,7 +24,7 @@
 **QYRON’27** is an end-to-end, full-stack event and submission platform built for the **24-Hour National Quantum Computing & Mathematical Innovation Hackathon**. The platform integrates a terminal/cyberpunk aesthetic with academic rigor, powering:
 
 1. **Self-Service Team Registration Wizard**: 3-step registration capturing Team Details, Leader Contact, and Member Roster (2–4 members).
-2. **Institutional Direct UPI QR Payment**: Seamless payment collection (₹150 entry fee) via dynamic QR scanner, UPI deep-linking, 12-digit UTR logging, and receipt screenshot attachment.
+2. **Institutional Direct UPI QR Payment**: Seamless payment collection (₹200 entry fee) via dynamic QR scanner, UPI deep-linking, 12-digit UTR logging, and receipt screenshot attachment.
 3. **Immediate Portal Credential Provisioning**: Team leader accounts are activated immediately in Supabase Auth upon registration, displaying credentials on-screen and dispatching them via automated email so teams can begin proposal submission without waiting.
 4. **Automated Google Drive Proposal Storage**: Presentation slide decks (`.pptx`, `.ppt`, `.pdf`) and payment receipts are uploaded automatically to a designated Google Drive folder via a Google Apps Script Webhook.
 5. **Participant Portal**: Secure portal for teams to submit proposal titles, abstracts, technical architecture methodologies, and slide decks.
@@ -39,7 +39,7 @@
 flowchart TD
     subgraph Phase 1: Registration & Payment
         A[Participant lands on /register] --> B[Step 1 & 2: Enter Squad & Crew Info]
-        B --> C[Step 3: Scan UPI QR & Pay ₹150]
+        B --> C[Step 3: Scan UPI QR & Pay ₹200]
         C --> D[Submit 12-digit UTR & Screenshot]
     end
 
@@ -83,7 +83,7 @@ QYRON 27/
 │   ├── patrician-college-logo.jpg   # Patrician College official crest
 │   ├── qyron-logo-doomsday.png      # QYRON'27 event brand mark
 │   ├── qyron-proposal-outline.pptx  # Standardized 6-slide proposal template
-│   ├── upi-qr-scanner.jpg           # Institutional UPI QR code scanner image
+│   ├── qr_code_maths.png            # Institutional Union Bank UPI QR code scanner image
 │   └── ...                          # Team & organizer portraits
 ├── backend/                         # FastAPI application backend
 │   ├── routers/                     # HTTP route controllers
@@ -209,10 +209,10 @@ GOOGLE_DRIVE_FOLDER_ID=your_google_drive_folder_id
 GOOGLE_DRIVE_WEBHOOK_URL=https://script.google.com/macros/s/your_script_id/exec
 
 # UPI QR Payment Settings
-UPI_ID=karanvasi80@okhdfcbank
-UPI_PAYEE_NAME=Vasikaran A
-UPI_AMOUNT=150
-UPI_QR_IMAGE=/assets/upi-qr-scanner.jpg
+UPI_ID=89758901@ubin
+UPI_PAYEE_NAME=PCAS MATHEMATICS DEPART
+UPI_AMOUNT=200
+UPI_QR_IMAGE=/assets/qr_code_maths.png
 ```
 
 ### 4. Setup Database Schema
@@ -249,8 +249,8 @@ Open `http://127.0.0.1:8000` in your web browser.
 ## 💳 UPI QR Code Payment Flow
 
 To accommodate collegiate institutions where commercial third-party payment gateways (e.g. Razorpay) are restricted:
-1. **QR Display**: The user is presented with the college's verified UPI QR code, beneficiary name, and UPI ID (`karanvasi80@okhdfcbank`).
-2. **Deep Linking**: On mobile devices, clicking **"PAY VIA UPI APP"** triggers the native Android/iOS intent (`upi://pay?pa=...&pn=...&am=150&cu=INR`).
+1. **QR Display**: The user is presented with the department's verified UPI QR code, beneficiary name (`PCAS MATHEMATICS DEPART`), and UPI ID (`89758901@ubin`).
+2. **Deep Linking**: On mobile devices, clicking **"PAY VIA UPI APP"** triggers the native Android/iOS intent (`upi://pay?pa=...&pn=...&am=200&cu=INR`).
 3. **UTR Verification**: The squad lead enters their 12-digit UPI Transaction Reference (UTR) number and optionally uploads a screenshot of the payment receipt.
 4. **Immediate Provisioning**: The squad lead account is provisioned immediately with portal credentials so the team can proceed with proposal drafting without friction.
 5. **Admin Reconciliation**: Organizers cross-reference the submitted UTR in `/admin` against college bank statements and click `[VERIFY & SEND EMAIL ✓]` to mark the payment verified and dispatch Email 2.
@@ -294,7 +294,7 @@ Built on direct SMTP with Patrician College letterhead formatting:
 
 ### Email 2: Payment Verified & Registration Approved
 - **Trigger**: Dispatched when an organizer clicks `[VERIFY & SEND EMAIL ✓]` in the Admin Panel.
-- **Contents**: Official confirmation of verified payment (₹150), reconciled against college accounts, with a reminder of the proposal deadline.
+- **Contents**: Official confirmation of verified payment (₹200), reconciled against college accounts, with a reminder of the proposal deadline.
 
 ### Testing SMTP Outbound
 Verify your Gmail App Password configuration with the included diagnostic tool:
@@ -383,6 +383,7 @@ All proposals and hackathon submissions are evaluated across 6 core criteria tot
 
 - **Registration Deadline**: 20 January 2027 · 11:59 PM IST
 - **Proposal Submission Deadline**: 25 January 2027 · 11:59 PM IST *(in Participant Portal)*
+- **Free 6-Day Workshop (All Round 1 Registrants)**: 26–31 January 2027 *(Complimentary)*
 - **Announcement of Top 20 Shortlisted Finalists**: 28 January 2027
 - **Finalist Round Confirmation**: 07 February 2027 *(₹350 per member for shortlisted teams)*
 - **Grand 24-Hour On-Campus Hackathon**: 12–13 February 2027

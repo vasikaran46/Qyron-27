@@ -210,6 +210,16 @@ html, body {
   box-sizing: border-box !important;
 }
 
+.form-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .form-label {
   font-family: var(--font-heading);
   font-size: 13.5px;
@@ -217,16 +227,25 @@ html, body {
   color: #F0F5EF;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  display: flex;
-  justify-content: space-between;
+  display: inline-flex;
   align-items: center;
-  width: 100%;
+  gap: 4px;
+  line-height: 1.25;
   box-sizing: border-box;
 }
 
 .form-label .required {
   color: var(--doom-green);
-  margin-left: 2px;
+}
+
+.team-name-status-badge {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
 }
 
 .form-control,

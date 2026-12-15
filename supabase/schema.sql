@@ -49,14 +49,14 @@ create table if not exists public.payments (
   team_id uuid not null references public.teams(id) on delete cascade,
   member_id uuid references public.team_members(id) on delete cascade,
   stage text not null check (stage in ('registration', 'shortlisted')),
-  amount_inr integer not null check (amount_inr in (150, 350)),
+  amount_inr integer not null check (amount_inr in (200, 350)),
   status text not null default 'pending' check (status in ('pending', 'submitted', 'verified', 'rejected')),
   payment_reference text,
   reviewer_note text not null default '',
   reviewed_by uuid references auth.users(id) on delete set null,
   reviewed_at timestamptz,
   created_at timestamptz not null default now(),
-  check ((stage = 'registration' and member_id is null and amount_inr = 150) or (stage = 'shortlisted' and member_id is not null and amount_inr = 350))
+  check ((stage = 'registration' and member_id is null and amount_inr = 200) or (stage = 'shortlisted' and member_id is not null and amount_inr = 350))
 );
 create unique index if not exists payments_team_registration_unique on public.payments (team_id) where stage = 'registration';
 create unique index if not exists payments_team_member_shortlist_unique on public.payments (team_id, member_id) where stage = 'shortlisted';
@@ -143,7 +143,7 @@ begin
     insert into public.team_members (team_id, full_name, email, student_id, is_team_lead)
     values (v_team_id, trim(v_member->>'full_name'), lower(trim(v_member->>'email')), trim(v_member->>'student_id'), lower(trim(v_member->>'email')) = lower(p_members->0->>'email'));
   end loop;
-  insert into public.payments (team_id, stage, amount_inr, status) values (v_team_id, 'registration', 150, 'pending');
+  insert into public.payments (team_id, stage, amount_inr, status) values (v_team_id, 'registration', 200, 'pending');
   return v_team_id;
 end;
 $$;
@@ -209,7 +209,7 @@ create table if not exists public.registrations (
   leader_gender text,
   member_count integer not null default 4,
   members_data text,
-  amount_paid integer not null default 150,
+  amount_paid integer not null default 200,
   payment_status text not null default 'pending',
   razorpay_order_id text,
   razorpay_payment_id text,

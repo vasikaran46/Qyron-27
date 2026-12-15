@@ -46,9 +46,10 @@ def event_details():
     return {
         "name": "QYRON'27", "timezone": "Asia/Kolkata",
         "team_size": {"minimum": 2, "maximum": 4},
-        "fees_inr": {"registration_per_team": 150, "shortlisted_per_member": 350},
+        "fees_inr": {"registration_per_team": 200, "shortlisted_per_member": 350},
         "registration_deadline": "2027-01-20T23:59:00+05:30",
         "proposal_deadline": "2027-01-25T23:59:00+05:30",
+        "workshop_dates": {"start": "2027-01-26", "end": "2027-01-31", "duration_days": 6, "free_for_round_1_registrants": True},
         "shortlist_announcement": "2027-02-01T18:00:00+05:30", "shortlist_limit": 20,
         "shortlisted_fee_deadline": "2027-02-07", "event_dates": ["2027-02-12", "2027-02-13"],
         "submission": {"formats": ["ppt", "pptx", "pdf"], "max_size_mb": 10},

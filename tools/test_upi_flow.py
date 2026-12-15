@@ -24,7 +24,7 @@ def main():
     reg_data = {
         "team_name": team_name,
         "college_name": "Patrician College of Arts and Science",
-        "track": "Track 1: Quantum Superposition & Circuit Modeling",
+        "track": "1. Quantum Cryptography",
         "leader_name": "Vasikaran A",
         "leader_phone": "9876543210",
         "leader_email": "karanvasi80@gmail.com",
@@ -42,7 +42,7 @@ def main():
     team_code = data["team_code"]
     order = data["order"]
     assert order["mode"] == "upi_qr"
-    assert order["upi_id"] == "karanvasi80@okhdfcbank"
+    assert order["upi_id"] == "89758901@ubin"
     print(f"[OK] Step 1: Registered squad {team_code} with UPI QR mode (UPI ID: {order['upi_id']})")
 
     # 2. Participant submits 12-digit UTR + screenshot -> sets status to pending_verification and dispatches Email 1

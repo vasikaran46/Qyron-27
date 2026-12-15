@@ -76,8 +76,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 34px;
-  padding-bottom: 44px;
+  padding-top: 24px;
+  padding-bottom: 40px;
   overflow: hidden;
   background: radial-gradient(ellipse at 70% 45%, rgba(31, 138, 76, 0.18), transparent 45%),
     radial-gradient(ellipse at 45% 90%, rgba(229, 193, 124, 0.08), transparent 40%),
@@ -106,9 +106,9 @@
 
 .hero-two-col {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: 1.14fr 0.86fr;
+  gap: 36px;
+  align-items: start;
   position: relative;
   z-index: 3;
   width: 100%;
@@ -312,18 +312,35 @@
   color: var(--doom-green);
 }
 
+.countdown-milestone-workshop {
+  grid-column: 1 / -1;
+  border-left-color: var(--doom-green);
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.countdown-milestone-workshop strong {
+  color: var(--doom-green);
+}
+
 /* Hero Reticle & Singularity Visual */
 .hero-visual {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  align-self: start;
+  margin-top: -32px;
 }
 
 .hero-hud-visual {
   position: relative;
-  width: min(38vw, 440px);
-  height: min(38vw, 440px);
+  width: min(38vw, 485px);
+  height: min(38vw, 485px);
   display: grid;
   place-items: center;
 }
@@ -433,13 +450,13 @@
 }
 
 .hud-data-tag-1 {
-  top: 4%;
-  left: -12px;
+  top: 2%;
+  left: 0;
 }
 
 .hud-data-tag-2 {
-  bottom: 6%;
-  right: -12px;
+  bottom: 4%;
+  right: 0;
 }
 
 .hud-data-tag-2 b {
@@ -1584,6 +1601,8 @@ body {
   .hero-visual {
     order: -1;
     margin: 0 auto;
+    margin-top: 0;
+    align-self: center;
     display: flex;
     justify-content: center;
   }

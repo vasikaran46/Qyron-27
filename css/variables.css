@@ -25,21 +25,21 @@
   --text-muted: #9BA89D;       /* Ash Grey */
   --text-dim: #607268;
 
-  /* Typography: Orbitron, Rajdhani, Space Mono, Inter */
-  --font-display: 'Orbitron', -apple-system, sans-serif;
-  --display: 'Orbitron', -apple-system, sans-serif;
-  --orbitron: 'Orbitron', -apple-system, sans-serif;
+  /* Typography: Playfair Display, Lato, Share Tech Mono */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --display: 'Playfair Display', Georgia, serif;
+  --orbitron: 'Playfair Display', Georgia, serif;
 
-  --font-heading: 'Rajdhani', sans-serif;
-  --rajdhani: 'Rajdhani', sans-serif;
+  --font-heading: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --rajdhani: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --inter: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --font-mono: 'Space Mono', 'Courier New', monospace;
-  --mono: 'Space Mono', 'Courier New', monospace;
-  --space-mono: 'Space Mono', 'Courier New', monospace;
+  --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+  --mono: 'Share Tech Mono', 'Courier New', monospace;
+  --space-mono: 'Share Tech Mono', 'Courier New', monospace;
 
   /* Aliases for compatibility */
   --term-green: var(--doom-green);

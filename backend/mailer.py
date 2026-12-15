@@ -67,7 +67,7 @@ def _build_registration_confirmed_html(
   .cred-table {{ width: 100%; border-collapse: collapse; margin: 10px 0 16px; }}
   .cred-table td {{ padding: 8px 6px; color: #e0e0e0; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }}
   .cred-table td:first-child {{ width: 35%; color: #81c784; font-weight: 600; }}
-  .cred-val {{ font-family: 'Space Mono', Consolas, monospace; background: rgba(0,0,0,0.4); padding: 4px 10px; border-radius: 4px; color: #ffffff; font-weight: 700; letter-spacing: 0.5px; border: 1px solid rgba(0,229,255,0.3); }}
+  .cred-val {{ font-family: 'Share Tech Mono', Consolas, monospace; background: rgba(0,0,0,0.4); padding: 4px 10px; border-radius: 4px; color: #ffffff; font-weight: 700; letter-spacing: 0.5px; border: 1px solid rgba(0,229,255,0.3); }}
   .btn-portal {{ display: inline-block; background: #00e5ff; color: #050706 !important; padding: 12px 28px; font-weight: 800; font-size: 13px; letter-spacing: 1px; text-decoration: none; border-radius: 4px; text-transform: uppercase; margin-top: 8px; }}
   .status-box {{ background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 5px solid #d97706; padding: 16px 20px; margin: 22px 0; border-radius: 4px; }}
   .status-box h4 {{ margin: 0 0 6px; color: #92400e; font-size: 14.5px; }}
@@ -114,7 +114,7 @@ def _build_registration_confirmed_html(
       <tr><td>Team Name</td><td><strong>{team_name}</strong></td></tr>
       <tr><td>Institution</td><td>{college_name or 'Patrician College / Collegiate Partner'}</td></tr>
       <tr><td>Operational Track</td><td><strong>{track}</strong></td></tr>
-      <tr><td>Initial Entry Fee</td><td>&#8377;150 per Team</td></tr>
+      <tr><td>Initial Entry Fee</td><td>&#8377;200 per Team</td></tr>
       <tr><td>Submitted UPI UTR / Ref</td><td><code style="font-family:monospace; background:#f1f5f9; padding:2px 6px; border-radius:3px; color:#0f172a; font-weight:700;">{utr_number}</code></td></tr>
       <tr><td>Registration Status</td><td><span style="color: #2e7d32; font-weight: 700;">&#9989; Registered &amp; Credentials Dispatched</span></td></tr>
     </table>
@@ -146,7 +146,7 @@ def _build_registration_confirmed_html(
     <div class="status-box">
       <h4>&#9888; UPI Payment Verification Note</h4>
       <p>
-        Your submitted 12-digit UPI reference number (<strong>{utr_number}</strong>) for &#8377;150 is currently being cross-checked against official college bank accounts by our organizing committee.
+        Your submitted 12-digit UPI reference number (<strong>{utr_number}</strong>) for &#8377;200 is currently being cross-checked against official college bank accounts by our organizing committee.
         <br><br>
         <strong>Note:</strong> You do NOT need to wait for payment verification to submit your proposal! Log in to the portal right away using the credentials above and submit your proposal title, abstract, and presentation slide deck.
         Once your transfer is confirmed by our accounts team, you will receive an official <strong>Payment Verified Email</strong>.
@@ -170,6 +170,7 @@ def _build_registration_confirmed_html(
       <strong>Important Hackathon Dates &amp; Milestones</strong>
       <ul>
         <li><strong>Proposal Submission Deadline:</strong> 25 January 2027 (in Participant Portal)</li>
+        <li><strong>Free 6-Day Workshop (All Round 1 Registrants):</strong> 26–31 January 2027</li>
         <li><strong>Announcement of Top 20 Shortlisted Finalists:</strong> 28 January 2027</li>
         <li><strong>Grand 24-Hour On-Campus Hackathon:</strong> 12–13 February 2027</li>
         <li><strong>Finalist Round Fee:</strong> &#8377;350 per member (applicable only to shortlisted teams)</li>
@@ -238,7 +239,7 @@ def _build_verified_html(
   .cred-table {{ width: 100%; border-collapse: collapse; margin: 10px 0 16px; }}
   .cred-table td {{ padding: 8px 6px; color: #e0e0e0; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }}
   .cred-table td:first-child {{ width: 35%; color: #81c784; font-weight: 600; }}
-  .cred-val {{ font-family: 'Space Mono', Consolas, monospace; background: rgba(0,0,0,0.4); padding: 4px 10px; border-radius: 4px; color: #ffffff; font-weight: 700; letter-spacing: 0.5px; border: 1px solid rgba(0,229,255,0.3); }}
+  .cred-val {{ font-family: 'Share Tech Mono', Consolas, monospace; background: rgba(0,0,0,0.4); padding: 4px 10px; border-radius: 4px; color: #ffffff; font-weight: 700; letter-spacing: 0.5px; border: 1px solid rgba(0,229,255,0.3); }}
   .btn-portal {{ display: inline-block; background: #00e5ff; color: #050706 !important; padding: 12px 28px; font-weight: 800; font-size: 13px; letter-spacing: 1px; text-decoration: none; border-radius: 4px; text-transform: uppercase; margin-top: 8px; }}
   .info-box {{ background: #e8f5e9; border-left: 4px solid #43a047; padding: 16px 20px; margin: 20px 0; border-radius: 4px; }}
   .info-box ol {{ margin: 8px 0 0 18px; padding: 0; }}
@@ -271,7 +272,7 @@ def _build_verified_html(
   <div class="body-content">
     <p>Dear <strong>{leader_name}</strong>,</p>
     <p>Greetings from the <strong>Department of Mathematics, Patrician College of Arts and Science!</strong></p>
-    <p>We are pleased to inform you that your registration payment of <strong>&#8377;150</strong> (UTR: <strong>{utr_number}</strong>) has been <strong>successfully verified and approved</strong> by the organizing committee!</p>
+    <p>We are pleased to inform you that your registration payment of <strong>&#8377;200</strong> (UTR: <strong>{utr_number}</strong>) has been <strong>successfully verified and approved</strong> by the organizing committee!</p>
     <p>Your team is officially active and provisioned with full access to the Participant Portal.</p>
 
     <!-- Registration Details Table -->
@@ -282,7 +283,7 @@ def _build_verified_html(
       <tr><td>Team Name</td><td><strong>{team_name}</strong></td></tr>
       <tr><td>Institution</td><td>{college_name or 'Patrician College / Collegiate Partner'}</td></tr>
       <tr><td>Operational Track</td><td><strong>{track}</strong></td></tr>
-      <tr><td>Registration Fee</td><td>&#8377;150 per Team (&#9989; Verified)</td></tr>
+      <tr><td>Registration Fee</td><td>&#8377;200 per Team (&#9989; Verified)</td></tr>
       <tr><td>Verified UTR Ref</td><td><code style="font-family:monospace; background:#f1f5f9; padding:2px 6px; border-radius:3px; color:#0f172a; font-weight:700;">{utr_number}</code></td></tr>
       <tr><td>Account Status</td><td><span style="color: #2e7d32; font-weight: 700;">&#9989; Active &amp; Credentials Dispatched</span></td></tr>
     </table>
@@ -327,6 +328,7 @@ def _build_verified_html(
       <strong>Key Dates &amp; Finalist Information</strong>
       <ul>
         <li><strong>Proposal Submission Deadline:</strong> 25 January 2027 (11:59 PM IST)</li>
+        <li><strong>Free 6-Day Workshop (All Round 1 Registrants):</strong> 26–31 January 2027</li>
         <li><strong>Announcement of Top 20 Shortlisted Finalists:</strong> 28 January 2027</li>
         <li><strong>Grand 24-Hour Final Hackathon:</strong> 12–13 February 2027 (On-Campus)</li>
         <li><strong>Finalist Participation Fee:</strong> &#8377;350 per member (applicable only to shortlisted teams)</li>
@@ -412,7 +414,7 @@ REGISTRATION APPLICATION DETAILS:
 - Registration ID: {team_code}
 - Team Name: {team_name}
 - Track: {track}
-- Entry Fee: Rs. 150 per Team
+- Entry Fee: Rs. 200 per Team
 - Submitted UPI UTR / Ref: {utr_number}
 - Status: Pending Committee Verification
 
@@ -421,6 +423,7 @@ Once verified by our organizing committee, you will receive an official Payment 
 
 Key Dates:
 - Proposal Submission Deadline: 25 January 2027
+- Free 6-Day Workshop (All Round 1 Registrants): 26-31 January 2027
 - Shortlist Announcement: 28 January 2027
 - On-Campus Finale: 12-13 February 2027
 
@@ -493,7 +496,7 @@ REGISTRATION APPLICATION DETAILS:
 - Registration ID: {team_code}
 - Team Name: {team_name}
 - Track: {track}
-- Initial Entry Fee: Rs. 150 per Team
+- Initial Entry Fee: Rs. 200 per Team
 - Submitted UPI UTR / Ref: {utr_number}
 - Registration Status: Registered & Credentials Dispatched
 
@@ -507,6 +510,7 @@ NEXT STEPS:
 2. Enter your Idea Title, Abstract, and Technical Architecture.
 3. Upload your official Presentation Slide Deck (.pptx, .ppt, or .pdf).
 4. Proposal Submission Deadline: 25 January 2027 (11:59 PM IST).
+5. Free 6-Day Workshop (All Round 1 Registrants): 26-31 January 2027.
 
 Note on Payment: Your submitted 12-digit UPI reference ({utr_number}) is currently being cross-verified against official college bank accounts. You do NOT need to wait for payment verification to submit your proposal — you may log in and begin right away! Once verified, an official Payment Verified email will be dispatched.
 
@@ -575,20 +579,21 @@ def send_payment_verified_email(
 
 Greetings from the Department of Mathematics, Patrician College of Arts and Science!
 
-We are pleased to inform you that your registration payment of Rs. 150 (UTR: {utr_number}) for Team {team_name} has been VERIFIED & APPROVED by the organizing committee!
+We are pleased to inform you that your registration payment of Rs. 200 (UTR: {utr_number}) for Team {team_name} has been VERIFIED & APPROVED by the organizing committee!
 
 YOUR VERIFIED REGISTRATION DETAILS:
 - Event: QYRON'27 Hackathon
 - Registration ID: {team_code}
 - Team Name: {team_name}
 - Track: {track}
-- Payment Status: Verified & Approved (Rs. 150 Paid)
+- Payment Status: Verified & Approved (Rs. 200 Paid)
 
 YOUR PARTICIPANT PORTAL ACCESS:
 - Portal Login URL: {target_portal_url}
 - Username: {login_user}
 
 Please ensure your Idea Title, Abstract, and Presentation Slide Deck (.pptx / .pdf) are submitted in the portal before 25 January 2027 (11:59 PM IST).
+All registered Round 1 participants also receive free access to our 6-day workshop (26-31 January 2027).
 
 Best Regards,
 Organising Committee — QYRON'27

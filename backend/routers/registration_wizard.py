@@ -128,7 +128,7 @@ def api_check_team_name(name: str = Query("", description="Team name to verify")
 async def api_submit_registration(request: Request):
     """
     Validates team data, project proposal, presentation upload,
-    and generates a ₹150 payment order.
+    and generates a ₹200 payment order.
     Enforces team size of 2 to 4 members.
     """
     content_type = request.headers.get("content-type", "")
@@ -323,9 +323,9 @@ async def api_submit_registration(request: Request):
             ppt_filename = filename
             ppt_disk_path = ppt_drive_url or f"/uploads/ppt/{saved_filename}"
 
-    # Payment order (₹150 team registration fee via UPI QR)
+    # Payment order (₹200 team registration fee via UPI QR)
     cfg = settings()
-    amount_inr = cfg.upi_amount or 150
+    amount_inr = cfg.upi_amount or 200
     amount_paise = amount_inr * 100
     order_id = f"order_qyron_{int(datetime.now(timezone.utc).timestamp())}_{uuid.uuid4().hex[:6]}"
     
@@ -344,7 +344,7 @@ async def api_submit_registration(request: Request):
         "upi_qr_image": cfg.upi_qr_image,
         "upi_deep_link": f"upi://pay?pa={cfg.upi_id}&pn={quote_plus(cfg.upi_payee_name)}&am={amount_inr}&cu=INR&tn={quote_plus('QYRON27 ' + team_code)}",
         "name": "QYRON'27",
-        "description": f"Team Registration Fee (₹150) - {team_code}",
+        "description": f"Team Registration Fee (₹{amount_inr}) - {team_code}",
         "notes": {
             "team_code": team_code,
             "team_name": team_name,
@@ -632,7 +632,7 @@ async def api_verify_payment(request: Request):
                 "team_code": team_code,
                 "team_name": str(data.get("team_name") or f"Team-{team_code[-4:]}").strip(),
                 "college_name": str(data.get("college_name") or "Collegiate Team").strip(),
-                "track": str(data.get("track") or "Quantum Computing").strip(),
+                "track": str(data.get("track") or "6. Open Innovation").strip(),
                 "leader_name": str(data.get("leader_name") or "Team Leader").strip(),
                 "leader_email": leader_email or "participant@qyron.org",
                 "leader_phone": str(data.get("leader_phone") or "").strip(),
@@ -644,7 +644,7 @@ async def api_verify_payment(request: Request):
                 "member_count": 1 + len(members_raw),
                 "portal_username": leader_email or "participant@qyron.org",
                 "portal_password": portal_pw,
-                "amount_paid": 150,
+                "amount_paid": 200,
                 "payment_status": "pending_verification",
                 "status": "pending_verification",
                 "created_at": datetime.now(timezone.utc).isoformat()

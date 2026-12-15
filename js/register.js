@@ -69,8 +69,6 @@ function renderMembersContainer() {
             <option value="B.Sc" ${m.degree === 'B.Sc' ? 'selected' : ''}>B.Sc (Mathematics / CS / Physics / Data)</option>
             <option value="B.E / B.Tech" ${m.degree === 'B.E / B.Tech' ? 'selected' : ''}>B.E / B.Tech</option>
             <option value="BCA" ${m.degree === 'BCA' ? 'selected' : ''}>BCA</option>
-            <option value="B.Com" ${m.degree === 'B.Com' ? 'selected' : ''}>B.Com</option>
-            <option value="BBA" ${m.degree === 'BBA' ? 'selected' : ''}>BBA</option>
             <option value="M.Sc" ${m.degree === 'M.Sc' ? 'selected' : ''}>M.Sc (Mathematics / Computing / AI)</option>
             <option value="MCA" ${m.degree === 'MCA' ? 'selected' : ''}>MCA</option>
             <option value="M.E / M.Tech" ${m.degree === 'M.E / M.Tech' ? 'selected' : ''}>M.E / M.Tech</option>
@@ -365,7 +363,7 @@ async function validateCurrentStep(step) {
       return false;
     }
     if (!track) {
-      alert('Please select a Hackathon Track.');
+      alert('Please select a Problem Statement.');
       document.getElementById('track')?.focus();
       return false;
     }
@@ -591,15 +589,15 @@ function populateReviewSummary() {
   const teamName = document.getElementById('team_name')?.value || 'TEAM';
   const deepLink = document.getElementById('btn-upi-mobile-pay');
   if (deepLink) {
-    const upiId = document.getElementById('upi-id-text')?.textContent || 'karanvasi80@okhdfcbank';
-    const payee = document.getElementById('upi-payee-name')?.textContent || 'Vasikaran A';
-    deepLink.href = `upi://pay?pa=${encodeURIComponent(upiId.trim())}&pn=${encodeURIComponent(payee.trim())}&am=150&cu=INR&tn=${encodeURIComponent('QYRON27 ' + teamName)}`;
+    const upiId = document.getElementById('upi-id-text')?.textContent || '89758901@ubin';
+    const payee = document.getElementById('upi-payee-name')?.textContent || 'PCAS MATHEMATICS DEPART';
+    deepLink.href = `upi://pay?pa=${encodeURIComponent(upiId.trim())}&pn=${encodeURIComponent(payee.trim())}&am=200&cu=INR&tn=${encodeURIComponent('QYRON27 ' + teamName)}`;
   }
 }
 
 // Copy UPI ID helper function with tactile UI feedback
 function copyUpiId() {
-  const upiText = document.getElementById('upi-id-text')?.textContent || 'karanvasi80@okhdfcbank';
+  const upiText = document.getElementById('upi-id-text')?.textContent || '89758901@ubin';
   navigator.clipboard.writeText(upiText.trim()).then(() => {
     const btn = document.getElementById('btn-copy-upi');
     if (btn) {

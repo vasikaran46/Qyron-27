@@ -230,11 +230,11 @@
       <div class="hud-corner hud-corner-br"></div>
       <div class="portal-topline">
         <span>OPERATION: ASSEMBLE // COMPLETE ROSTER REGISTRATION</span>
-        <span style="color:var(--gold);">FIRST ROUND: ₹150 / TEAM</span>
+        <span style="color:var(--gold);">FIRST ROUND: ₹200 / TEAM</span>
       </div>
       <h2>ASSEMBLE YOUR <span>TEAM.</span></h2>
       <p class="modal-subtitle">
-        Register all 2–4 team members together. The ₹150 team registration fee qualifies your submission for jury review.
+        Register all 2–4 team members together. The ₹200 team registration fee qualifies your submission for jury review and includes a <strong>free 6-day workshop (26–31 Jan 2027)</strong> for all team members.
       </p>
 
       <form id="registrationForm">
@@ -249,12 +249,14 @@
             <small style="color:var(--toxic-lime); font-size:10px; font-family:var(--font-mono); margin-top:4px; display:block;">※ Inter-college participation is strictly NOT allowed. All members must be from this institution.</small>
           </div>
           <div class="field full">
-            <label for="challengeTrack">CHALLENGE TRACK</label>
+            <label for="challengeTrack">PROBLEM STATEMENT</label>
             <select id="challengeTrack" name="track">
-              <option value="Track 1: Quantum Superposition & Circuit Modeling">Track 1: Quantum Superposition & Circuit Modeling</option>
-              <option value="Track 2: Quantum Algorithms, Cryptography & Security">Track 2: Quantum Algorithms, Cryptography & Security</option>
-              <option value="Track 3: Quantum Error Correction & Optimization">Track 3: Quantum Error Correction & Optimization</option>
-              <option value="Track 4: Open Mathematical & Post-Apocalyptic Computing">Track 4: Open Mathematical & Post-Apocalyptic Computing</option>
+              <option value="1. Quantum Cryptography">1. Quantum Cryptography</option>
+              <option value="2. Quantum AI & Machine Learning">2. Quantum AI &amp; Machine Learning</option>
+              <option value="3. Quantum Optimization">3. Quantum Optimization</option>
+              <option value="4. Quantum Simulation">4. Quantum Simulation</option>
+              <option value="5. Q-ALLOCATE: Intelligent Resource & Timetable Optimization">5. Q-ALLOCATE — Intelligent Resource &amp; Timetable Optimization</option>
+              <option value="6. Open Innovation">6. Open Innovation</option>
             </select>
           </div>
         </div>
@@ -267,8 +269,8 @@
         </div>
 
         <div class="upload-box">
-          FIRST ROUND FEE · ₹150 PER TEAM
-          <em>Payment reference can be submitted after registration. Registration deadline: 20 Jan 2027 · 11:59 PM IST.</em>
+          FIRST ROUND FEE · ₹200 PER TEAM
+          <em>Includes free 6-day workshop (26–31 Jan 2027) for all registered members. Registration deadline: 20 Jan 2027 · 11:59 PM IST.</em>
         </div>
 
         <button class="button button-primary form-submit" type="submit">SUBMIT COMPLETE ROSTER <span>↗</span></button>
@@ -325,7 +327,7 @@
             members: roster
           })
         });
-        showToast('Team registered successfully · ₹150 payment pending');
+        showToast('Team registered successfully · ₹200 payment pending');
         if ($('#registerApp')) {
           setTimeout(() => { window.location.href = '/participant'; }, 1000);
         } else {
@@ -389,9 +391,13 @@
       <h2>${escapeHTML(team.name)} <span>// TEAM DASHBOARD</span></h2>
       <p class="modal-subtitle">${escapeHTML(team.college)} · ${data.members?.length || 0} registered members · Status: ${escapeHTML(team.registration_status).replace('_', ' ').toUpperCase()}</p>
 
+      <div style="background:rgba(57,255,20,0.06); border:1px solid rgba(57,255,20,0.3); border-left:3px solid var(--doom-green); border-radius:4px; padding:10px 14px; margin-bottom:14px; font-family:var(--font-mono); font-size:11.5px; color:#d8e0dc;">
+        <strong style="color:var(--doom-green);">ROUND 1 PARTICIPANT PERK // FREE 6-DAY WORKSHOP (26–31 JAN 2027):</strong> All registered team members receive complimentary access to the 6-day training workshop.
+      </div>
+
       <div class="dashboard-summary">
         <div>
-          <small>REGISTRATION FEE (₹150)</small>
+          <small>REGISTRATION FEE (₹200)</small>
           <b>${escapeHTML(regPayment?.status || 'pending').toUpperCase()}</b>
         </div>
         <div>
@@ -477,7 +483,7 @@
       <section class="dashboard-card" style="margin-top:20px;">
         <div class="dashboard-card-title">
           <span>PAYMENT TRACKER &amp; VERIFICATION</span>
-          <b>₹150 / TEAM INITIAL · ₹350 / MEMBER FINALIST</b>
+          <b>₹200 / TEAM INITIAL · ₹350 / MEMBER FINALIST</b>
         </div>
         ${renderPaymentRows(data.payments || [], data, preview) || '<p class="receipt-detail">No active payments pending.</p>'}
       </section>
@@ -830,14 +836,14 @@
                   </td>
                   <td style="padding:10px 8px; text-align:right;">
                     ${!isPaid ? `
-                      <button class="btn-verify-upi" data-code="${escapeHTML(r.team_code)}" style="background:rgba(57,255,20,0.18); border:1px solid var(--doom-green); color:var(--doom-green); padding:6px 12px; font-family:var(--font-mono); font-size:10.5px; border-radius:3px; cursor:pointer; font-weight:700;">
+                      <button class="btn-verify-upi" data-code="${escapeHTML(r.team_code)}" style="background:rgba(57,255,20,0.18); border:1px solid var(--doom-green); color:var(--doom-green); padding:6px 12px; font-family:var(--font-mono); font-size:10.5px; border-radius:3px; cursor:var(--cursor-gold-pointer, pointer); font-weight:700;">
                         VERIFY &amp; SEND EMAIL ✓
                       </button>
-                      <button class="btn-reject-upi" data-code="${escapeHTML(r.team_code)}" style="background:rgba(239,68,68,0.15); border:1px solid #ef4444; color:#ef4444; padding:6px 8px; font-family:var(--font-mono); font-size:10.5px; border-radius:3px; cursor:pointer; margin-left:4px;">
+                      <button class="btn-reject-upi" data-code="${escapeHTML(r.team_code)}" style="background:rgba(239,68,68,0.15); border:1px solid #ef4444; color:#ef4444; padding:6px 8px; font-family:var(--font-mono); font-size:10.5px; border-radius:3px; cursor:var(--cursor-gold-pointer, pointer); margin-left:4px;">
                         REJECT ✗
                       </button>
                     ` : `
-                      <button class="btn-verify-upi" data-code="${escapeHTML(r.team_code)}" style="background:rgba(0,229,255,0.15); border:1px solid #00e5ff; color:#00e5ff; padding:5px 10px; font-family:var(--font-mono); font-size:10px; border-radius:3px; cursor:pointer;">
+                      <button class="btn-verify-upi" data-code="${escapeHTML(r.team_code)}" style="background:rgba(0,229,255,0.15); border:1px solid #00e5ff; color:#00e5ff; padding:5px 10px; font-family:var(--font-mono); font-size:10px; border-radius:3px; cursor:var(--cursor-gold-pointer, pointer);">
                         RESEND EMAIL ↻
                       </button>
                     `}
@@ -912,7 +918,7 @@
         </div>
 
         <details style="margin:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:8px 0;">
-          <summary style="font-family:var(--font-mono); font-size:10px; color:var(--gold); cursor:pointer;">VIEW ROSTER (${team.members?.length || 0}) &amp; REVIEWS</summary>
+          <summary style="font-family:var(--font-mono); font-size:10px; color:var(--gold); cursor:var(--cursor-gold-pointer, pointer);">VIEW ROSTER (${team.members?.length || 0}) &amp; REVIEWS</summary>
           <ul style="list-style:none; padding:8px 0 0; margin:0; font-size:12px; color:var(--silver);">
             ${(team.members || []).map(m => `<li>• ${escapeHTML(m.full_name)} (${escapeHTML(m.email)}) ${m.is_team_lead ? '<b>[LEAD]</b>' : ''}</li>`).join('')}
           </ul>
@@ -951,7 +957,7 @@
         <div class="admin-payments">
           ${(team.payments || []).map(payment => `
             <div>
-              <span>${payment.stage === 'registration' ? 'STAGE 1 (₹150)' : 'STAGE 2 (₹350)'} · ${escapeHTML(payment.status).toUpperCase()} ${payment.payment_reference ? `// REF: ${escapeHTML(payment.payment_reference)}` : ''}</span>
+              <span>${payment.stage === 'registration' ? 'STAGE 1 (₹200)' : 'STAGE 2 (₹350)'} · ${escapeHTML(payment.status).toUpperCase()} ${payment.payment_reference ? `// REF: ${escapeHTML(payment.payment_reference)}` : ''}</span>
               ${['pending', 'submitted'].includes(payment.status) && userCanShortlist ? `
                 <div>
                   <button data-payment="${escapeHTML(payment.id)}" data-status="verified">VERIFY ✓</button>
@@ -1006,7 +1012,7 @@
         { full_name: 'Immanuel GM', email: 'gmimmanuel4@gmail.com', student_id: 'QY-2027-04' }
       ],
       payments: [
-        { stage: 'registration', amount_inr: 150, status: 'verified', payment_reference: 'UPI/2027/DEMO-VERIFIED' },
+        { stage: 'registration', amount_inr: 200, status: 'verified', payment_reference: 'UPI/2027/DEMO-VERIFIED' },
         { stage: 'shortlisted', amount_inr: 350, status: 'pending', member_name: 'Vasikaran A', member_email: 'karanvasi80@gmail.com' }
       ],
       submission: {
@@ -1039,7 +1045,7 @@
           submission: { original_filename: 'quantum-vanguard-proposal.pdf', size_bytes: 2400000 },
           shortlist: { selected: true, score: 92 },
           payments: [
-            { id: 'p1', stage: 'registration', amount_inr: 150, status: 'verified', payment_reference: 'UPI-DEMO-991' },
+            { id: 'p1', stage: 'registration', amount_inr: 200, status: 'verified', payment_reference: 'UPI-DEMO-991' },
             { id: 'p2', stage: 'shortlisted', amount_inr: 350, status: 'submitted', payment_reference: 'UTR-DEMO-FINAL-01' }
           ],
           reviews: [{ reviewer_id: 'demo', problem_understanding: 14, quantum_implementation: 23, originality: 19, technical_execution: 18, impact_scalability: 9, presentation: 9, total_score: 92, notes: 'Exceptional quantum tensor modeling. Clear mathematical foundation.' }]
@@ -1056,7 +1062,7 @@
           submission: { original_filename: 'eigenstate-circuits.pptx', size_bytes: 4100000 },
           shortlist: null,
           payments: [
-            { id: 'p3', stage: 'registration', amount_inr: 150, status: 'submitted', payment_reference: 'PAYTM-12847291' }
+            { id: 'p3', stage: 'registration', amount_inr: 200, status: 'submitted', payment_reference: 'PAYTM-12847291' }
           ],
           reviews: []
         }

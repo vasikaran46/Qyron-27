@@ -3,80 +3,79 @@
    A dark, radioactive-green dystopian visual atmosphere.
    ============================================================ */
 
-/* Custom Radioactive Neon Green with Golden Logo Cursor */
+/* Normal Gold Cursor (Arrow, Pointer Hand & Text I-Beam) */
+:root {
+  --cursor-gold-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='4,2 4,19 8.4,14.8 11.4,21.4 13.7,20.3 10.7,13.8 16.5,13.8' fill='%23e5c17c' stroke='%23050706' stroke-width='1.35' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, default;
+  --cursor-gold-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 2.2 C8.5 2.2 7.8 2.9 7.8 3.9 L7.8 11.4 L6.4 10.1 C5.6 9.4 4.4 9.5 3.7 10.2 C3.1 10.9 3.1 11.9 3.8 12.6 L8.6 18.8 C9.2 19.6 10.1 20.1 11.1 20.1 L16.5 20.1 C18.3 20.1 19.7 18.7 19.7 16.9 L19.7 10.8 C19.7 9.9 19.0 9.2 18.1 9.2 C17.7 9.2 17.3 9.4 17.0 9.6 C16.9 8.7 16.2 8.1 15.3 8.1 C14.8 8.1 14.3 8.3 14.0 8.6 C13.8 7.8 13.1 7.2 12.2 7.2 C11.8 7.2 11.4 7.3 11.2 7.5 L11.2 3.9 C11.2 2.9 10.5 2.2 9.5 2.2 Z' fill='%23e5c17c' stroke='%23050706' stroke-width='1.35' stroke-linejoin='round'/%3E%3C/svg%3E") 9 2, pointer;
+  --cursor-gold-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 4.5 H15.5 M8.5 19.5 H15.5 M12 4.5 V19.5' fill='none' stroke='%23050706' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M8.5 4.5 H15.5 M8.5 19.5 H15.5 M12 4.5 V19.5' fill='none' stroke='%23e5c17c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, text;
+}
+
 html, body {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpolygon points='0,0 0,20 6,15 11,26 15,24 10,13 18,13' fill='%2339FF14' stroke='%23050706' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23050706' stroke='%23e5c17c' stroke-width='1.5'/%3E%3Cpolygon points='18,14 21,17 18,21 15,17' fill='%23e5c17c'/%3E%3C/svg%3E"), auto;
+  cursor: var(--cursor-gold-default);
 }
 
-a, button, input, select, textarea, label, summary, [data-egg], [data-open], .pointer, .faq-trigger, .singularity-core {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%2339FF14' stroke-width='1.5' stroke-dasharray='4 2'/%3E%3Cpolygon points='16,10 20,15 18,21 14,21 12,15' fill='%23e5c17c' stroke='%23050706' stroke-width='1'/%3E%3Cline x1='14' y1='15' x2='15' y2='15' stroke='%23050706' stroke-width='1'/%3E%3Cline x1='17' y1='15' x2='18' y2='15' stroke='%23050706' stroke-width='1'/%3E%3C/svg%3E"), pointer;
+a,
+button,
+select,
+summary,
+[role="button"],
+[data-open],
+[data-egg],
+.pointer,
+.button,
+.audio-toggle,
+.btn-register,
+.mobile-nav-toggle,
+.faq-trigger,
+.singularity-core,
+.mission-symbol,
+.step-node,
+select.form-control,
+.btn-remove-member,
+.file-upload-box,
+.btn-terminator,
+.btn-cyber-outline,
+.modal-close,
+.portal-tabs button,
+.portal-topline button,
+.roster-add,
+.auth-switch,
+.preview-button,
+.file-review-link,
+.shortlist-toggle,
+.admin-payments button,
+.admin-roster summary,
+.payment-submit,
+input[type="submit"],
+input[type="button"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"],
+label[for] {
+  cursor: var(--cursor-gold-pointer);
 }
 
-/* Interactive Floating Custom Cursor Follower */
-.doom-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: var(--gold);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 10001;
-  box-shadow: 0 0 10px var(--gold);
-  transition: transform 0.05s linear;
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+input:not([type]),
+textarea {
+  cursor: var(--cursor-gold-text);
 }
 
-.doom-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
-  border: 1.5px solid var(--doom-green);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 10000;
-  box-shadow: 0 0 18px rgba(57, 255, 20, 0.45), inset 0 0 10px rgba(57, 255, 20, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.12s ease-out, border-color 0.2s, box-shadow 0.2s;
-}
-
-.hud-tick {
-  position: absolute;
-  background: var(--doom-green);
-}
-
-.tick-top { top: -4px; width: 2px; height: 5px; }
-.tick-bottom { bottom: -4px; width: 2px; height: 5px; }
-.tick-left { left: -4px; width: 5px; height: 2px; }
-.tick-right { right: -4px; width: 5px; height: 2px; }
-
-.cursor-gold-logo {
-  width: 14px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cursor-gold-logo svg {
-  width: 100%;
-  height: 100%;
-}
-
-.doom-cursor-ring.is-hovered {
-  border-color: var(--toxic-lime);
-  box-shadow: 0 0 26px rgba(163, 255, 0, 0.7), inset 0 0 14px rgba(57, 255, 20, 0.3);
-}
-
-.doom-cursor-ring.is-clicking {
-  transform: scale(0.75) !important;
-  border-color: #fff;
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+.shortlist-toggle:disabled,
+.roster-add:disabled,
+.btn-terminator:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 /* ============================================================
@@ -184,8 +183,8 @@ a, button, input, select, textarea, label, summary, [data-egg], [data-open], .po
    HERO RETICLE WITH OFFICIAL DOOMSDAY Q LOGO
    ============================================================ */
 .doomsday-logo-core {
-  width: 146px !important;
-  height: 146px !important;
+  width: clamp(150px, 14.5vw, 192px) !important;
+  height: clamp(150px, 14.5vw, 192px) !important;
   border-radius: 50% !important;
   clip-path: none !important;
   background: radial-gradient(circle at 50% 50%, #0d1e14 0%, #050a07 70%, #020403 100%) !important;
@@ -199,12 +198,24 @@ a, button, input, select, textarea, label, summary, [data-egg], [data-open], .po
 }
 
 .hero-doomsday-logo-img {
-  width: 156px;
-  height: 156px;
+  width: clamp(162px, 15.8vw, 206px);
+  height: clamp(162px, 15.8vw, 206px);
   object-fit: contain;
   filter: drop-shadow(0 0 20px rgba(57, 255, 20, 0.85));
   animation: logo-energy-pulse 3.5s ease-in-out infinite alternate;
   pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .doomsday-logo-core {
+    width: 132px !important;
+    height: 132px !important;
+  }
+
+  .hero-doomsday-logo-img {
+    width: 142px;
+    height: 142px;
+  }
 }
 
 @keyframes logo-energy-pulse {
@@ -274,6 +285,26 @@ a, button, input, select, textarea, label, summary, [data-egg], [data-open], .po
   border-radius: 2px;
   font-weight: 700;
   letter-spacing: 0.05em;
+}
+
+.track-badge-gold {
+  color: var(--gold);
+  background: rgba(229, 193, 124, 0.1);
+  border-color: rgba(229, 193, 124, 0.42);
+}
+
+.track-badge-gold .pulse-led {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(229, 193, 124, 0.65);
+}
+
+.track-card-open {
+  border-color: rgba(229, 193, 124, 0.32);
+}
+
+.track-card-open:hover {
+  border-color: var(--gold);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 24px rgba(229, 193, 124, 0.2);
 }
 
 .track-card-icon {
@@ -487,6 +518,11 @@ a, button, input, select, textarea, label, summary, [data-egg], [data-open], .po
   filter: drop-shadow(0 0 12px rgba(57, 255, 20, 0.45));
 }
 
+.org-inst-logo[src*="patrician-college-logo"] {
+  mix-blend-mode: lighten;
+  filter: none;
+}
+
 .org-inst-divider {
   font-size: 20px;
   color: var(--text-dim);
@@ -520,7 +556,7 @@ a, button, input, select, textarea, label, summary, [data-egg], [data-open], .po
 
 /* Easter Egg Tooltip */
 [data-egg] {
-  cursor: help;
+  cursor: var(--cursor-gold-pointer);
 }
 
 .egg-tip {
